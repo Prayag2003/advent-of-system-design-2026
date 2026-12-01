@@ -4,9 +4,9 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 
 ## Contents
 
-| Day | Problem | Design | Q&A | Topics |
-| --- | --- | --- | --- | --- |
-| 1 | URL Shortener | [Design notes](01_url_shortener/01_README.md) | [Interview questions](01_url_shortener/02_INTERVIEW_QA.md) | Capacity estimates, HLD, request journeys, redirects and click counting, unique IDs, caching, storage, expiry |
+| Day | Problem | 1. README | 2. Q&A | 3. Solution | Topics |
+| --- | --- | --- | --- | --- | --- |
+| 1 | URL Shortener | [Design notes](01_url_shortener/01_README.md) | [Interview questions](01_url_shortener/02_INTERVIEW_QA.md) | [Core prompt answers](01_url_shortener/03_solution.md) | Capacity estimates, HLD, request journeys, redirects and click counting, unique IDs, caching, storage, expiry |
 
 ### Repository guide
 

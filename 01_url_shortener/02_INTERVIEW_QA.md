@@ -1,4 +1,4 @@
-# Day 1: URL Shortener — Interview Q&A
+# Day 1: URL Shortener: Interview Q&A
 
 [← Back to the system design notes](01_README.md)
 
@@ -64,3 +64,26 @@ Queues commonly provide at-least-once delivery, so consumers must deduplicate or
 - How are malicious URLs detected and abuse reported?
 - What does five-year retention mean for click events, backups, and deletion requests?
 - Should clients use `302` or `307`, and what cache behavior is acceptable?
+
+## 10. In the sale-email run, why are only 40% of clicks counted?
+
+The service currently returns `301`, so browsers reuse the cached redirect for repeat visits. About 5.9k of 7.9k clicks/sec bypass the shortener; only 1.9k/sec reach app servers. Use `302` with an explicit cache policy so each navigation reaches the service and can be counted.
+
+## 11. What changes meet the sale's click, latency, and capacity goals?
+
+Use `302`, put a cache before the database, and scale app servers for the full 7.9k requests/sec. A 95% cache hit rate leaves about 395 database lookups/sec, within the 5k/sec database capacity. At 1.5k redirects/sec per app server, seven servers keep utilization under 80% (`7.9k / (7 × 1.5k) ≈ 75%`); the current three need four more. Measure the redirect latency at peak; the stated 8 ms is under 20 ms but must hold after the change. Ensure click-event acknowledgement reaches the 99% target.
+
+The supplied prices imply roughly $1,031/month for seven app servers, the current database, and cache, assuming linear pricing. Since no budget ceiling is given, cost compliance is unresolved. If the budget is $492/month, the listed options cannot satisfy all targets together; increasing database capacity alone does not address the app-server bottleneck.
+
+## 12. Match each component to its job.
+
+| Component | Job |
+| --- | --- |
+| Cache | Serves hot links quickly |
+| Key generator | Hands out unique short codes |
+| Database | Durable home of every link |
+| Click queue | Buffers click events to count later |
+
+## 13. Order these reads from fastest to slowest.
+
+**In-process memory → Redis over the network → database read from SSD → database read in another region.** Latency varies, but extra network distance and hops generally make each step slower.

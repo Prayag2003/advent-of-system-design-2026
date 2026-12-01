@@ -17,9 +17,10 @@ Use this guide for each new Advent problem so the notes stay consistent and usef
 
 ## File layout and navigation
 
-- Use the day folder's `README.md` for the problem, requirements, estimates, API, HLD, and request journeys.
-- Put interview prompts and answers in a separate `INTERVIEW_QA.md` (or similarly clear Q&A file) linked prominently from the day README.
-- Keep the root README as the contents index. For each day, link both the design notes and the Q&A file, with a short topic summary.
+- Use the numbered day README for the problem, requirements, estimates, API, HLD, and request journeys.
+- Put interview prompts and answers in a separate numbered Q&A file, linked from the day README.
+- When useful, add a numbered `03_solution.md` for a concise, direct solution to the original prompt's core questions. Link it from the README and Q&A rather than duplicating detailed explanations.
+- Keep the root README as the contents index. For each day, list the README first, then Q&A, then solution, with a short topic summary.
 - Link back from the Q&A file to the design notes. Keep links relative so the repository remains portable.
 
 ## Writing and diagrams
