@@ -55,6 +55,8 @@ Resolve an active mapping, emit a click event, and return a redirect with `Locat
 
 ## High-level design
 
+![URL shortener architecture diagram](architecture.png)
+
 ```mermaid
 flowchart LR
     Creator[Campaign client] -->|Create link| API[Load balancer and API servers]
