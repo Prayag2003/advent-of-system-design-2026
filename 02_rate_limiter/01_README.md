@@ -2,7 +2,7 @@
 
 Design an API rate-limiting layer that contains scrapers without turning away paying customers, stays fast at high request rates, and remains safe when Redis fails.
 
-**Day 2 files:** [Numbered interview Q&A](02_INTERVIEW_QA.md) · [Challenge solution](03_solution.md) · [Interactive rate limiting guide](interactive/index.html) · [Episode media](media/README.md)
+**Day 2 files:** [Numbered interview Q&A](02_INTERVIEW_QA.md) · [Challenge solution](03_solution.md) · [Interactive rate limiting guide](interactive/index.html)
 
 The interactive guide uses a smaller sizing example: 10 million requests/day ÷ 86,400 seconds/day ≈ 116 requests/s. At 10× average, plan for 1,200 requests/s, or 600 per gateway with two gateways and even routing. Size each gateway for the full peak so one can take over. A Redis check on every request would add about 1,200 operations/s. The sections below cover the original challenge workload.
 

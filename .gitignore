@@ -1,0 +1,15 @@
+# Local episode media and editing files
+media/
+video-projects/
+*.mov
+*.mp4
+*.m4v
+*.mkv
+*.webm
+/.agents/skills/hyperframes-reel/
+
+# macOS metadata
+.DS_Store
+*.js
+*.html
+*.css
