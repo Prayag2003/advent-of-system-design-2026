@@ -18,9 +18,17 @@ The prompt does not specify peak-to-average traffic, whether 500 bytes includes 
 
 ## Requirements
 
-**Functional:** create a short code and return its URL; resolve a code and redirect; count clicks; retain links for five years and expire them.
+**Functional:** 
+- Create a short code and return its URL 
+- Resolve a code and redirect
+- Count clicks
+- Retain links for five years and expire them.
 
-**Non-functional:** high availability and low redirect latency; unique codes and durable mappings/events; scale to the stated volume; prevent abuse and protect users from malicious destinations.
+**Non-functional:** 
+- High availability and low redirect latency 
+- Unique codes and durable mappings/events
+- Scale to the stated volume
+- Prevent abuse and protect users from malicious destinations.
 
 ## Back-of-the-envelope
 
