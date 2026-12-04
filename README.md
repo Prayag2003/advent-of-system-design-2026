@@ -8,6 +8,10 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | --- | --- | --- | --- | --- |
 | 1 | URL Shortener | [Design notes](01_url_shortener/01_README.md) | [Interview questions](01_url_shortener/02_INTERVIEW_QA.md) | [Core prompt answers](01_url_shortener/03_solution.md) |
 | 2 | Rate Limiter | [Design notes](02_rate_limiter/01_README.md) | [Interview questions](02_rate_limiter/02_INTERVIEW_QA.md) | [Challenge solution](02_rate_limiter/03_solution.md) |
+| 3 | Caching: writes, eviction, hot keys, freshness, and layers | [Design notes](03_caching/01_README.md) | [Interview questions](03_caching/02_INTERVIEW_QA.md) | [Challenge solution](03_caching/03_solution.md) |
+| 4 | Pastebin: object storage, CDN caching, and revocation | [Design notes](04_pastebin/01_README.md) | [Interview questions](04_pastebin/02_INTERVIEW_QA.md) | [Design decisions](04_pastebin/03_solution.md) |
+
+**YouTube channel:** [Profile photo, banner, and channel description](channel/README.md)
 
 ### Repository guide
 
@@ -22,4 +26,4 @@ Start with each day's design notes for the problem, requirements, estimates, HLD
 
 ## Adding a day
 
-Use the [day write-up guide](docs/DAY_WRITEUP_GUIDE.md) and link each new day's three writeups in the table. Store source recordings and exports locally under the relevant day's `media/` directory and editable projects under `video-projects/`. Git ignores both.
+Use the [day write-up guide](docs/DAY_WRITEUP_GUIDE.md) and link each new day's three writeups in the table. Store source recordings and exports under the relevant day's `media/` directory and editable projects under `video-projects/`. Git ignores these directories by default. Day 3 has explicit exceptions for the final checkpoint clips, the editable animation project, and the OBS mask.
