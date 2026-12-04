@@ -11,8 +11,6 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 3 | Caching: writes, eviction, hot keys, freshness, and layers | [Design notes](03_caching/01_README.md) | [Interview questions](03_caching/02_INTERVIEW_QA.md) | [Challenge solution](03_caching/03_solution.md) |
 | 4 | Pastebin: object storage, CDN caching, and revocation | [Design notes](04_pastebin/01_README.md) | [Interview questions](04_pastebin/02_INTERVIEW_QA.md) | [Design decisions](04_pastebin/03_solution.md) |
 
-**YouTube channel:** [Profile photo, banner, and channel description](channel/README.md)
-
 ### Repository guide
 
 | File | Purpose |
