@@ -13,3 +13,12 @@ video-projects/
 *.js
 *.html
 *.css
+
+interactive/
+roadmap/
+slides/
+media/
+channel/
+scripts/
+docs/
+dist/

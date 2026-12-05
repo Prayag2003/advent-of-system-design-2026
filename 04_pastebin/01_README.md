@@ -2,8 +2,6 @@
 
 A developer pastes a build log into a team chat. Someone adds the link to a public issue, and thousands of readers suddenly want the same ten kilobytes. Design the service that creates that link, serves the text, and stops serving it when it expires or the author deletes it.
 
-[Animated HTML slides](slides/index.html) · [4:30 narration and recording cues](04_REEL_SCRIPT.md) · [Interview Q&A](02_INTERVIEW_QA.md) · [Design decisions](03_solution.md)
-
 ## 1. Requirements
 
 | Type | Requirements |
@@ -15,7 +13,7 @@ A developer pastes a build log into a team chat. Someone adds the link to a publ
 
 ## 2. Back-of-the-envelope
 
-The prompt gives 9 million writes per day, a mean paste size of 10 KB, and ten reads per write. Use decimal units, 365 days, a steady write rate, and a representative 10 KB read body.
+The prompt gives 9 million writes per day, a mean paste size of 10 KB, and ten reads per write (**1:10 writes to reads**). Use decimal units, 365 days, a steady write rate, and a representative 10 KB read body.
 
 | Measure | Calculation | Result |
 | --- | --- | ---: |
@@ -64,10 +62,20 @@ flowchart LR
     W -->|Delete bytes asynchronously| O
 ```
 
-1. **Create.** Reserve an ID and pending row, durably upload the body, then conditionally make the row active before returning success. An idempotent retry can use the same attempt. Reconcile abandoned pending rows and orphan objects.
+1. **Create.** First record a pending attempt with the paste ID and object key. A retry with the same idempotency key can then find that attempt and reuse the upload. After the body is durable, conditionally activate the row and return the link. Reads only serve active rows. The pending record helps a worker find abandoned attempts. An object-first implementation is also possible with idempotent writes and a way to clean up uploads that never get an active row.
 2. **Read.** A fresh edge hit serves the response directly. A miss reaches the API, which checks active state and expiry before fetching bytes. Normalize the cache key across supported URL variants. Request collapsing and an origin shield reduce duplicate fills. Treat storage failure as a transient error and keep it out of the cache.
 3. **Expire.** Bound edge freshness by remaining lifetime. The API checks expiry at read time. A worker reclaims bytes and retires metadata independently. Bucket lifecycle rules can backstop physical cleanup. [S3 lifecycle example](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.html)
 4. **Delete early.** Authenticate the author, commit a tombstone and durable purge task together, and deny subsequent origin reads. Purge every CDN variant or the paste's cache tag. Retry failures and probe across regions. Fence obsolete in-flight fills with an edge revocation check before serving or admitting the response, or use an equivalent cache generation mechanism with a defined propagation bound. Delete bytes asynchronously.
+
+### What if creation is interrupted?
+
+| Failure point | What happens |
+| --- | --- |
+| Before the body is saved | The row is pending and the API has issued no share link. A retry with the same idempotency key resends the body and finds the reserved object key. |
+| After object storage confirms the write | The bytes are durable. A retry can verify the object and finish activation. A worker can reclaim uploads whose attempts are abandoned. |
+| After activation, before the client gets the response | A retry can return the already-created link. |
+
+The pending row tracks the attempt. The object store holds the text. A successful response comes after both the durable upload and activation.
 
 ## 5. Cache headers and revocation
 
@@ -79,8 +87,10 @@ A policy for deletable pastes is:
 Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
 ```
 
-- **Browser.** `max-age=0` makes a stored copy immediately stale. Revalidation reaches a shared cache or origin. Check state and expiry before responding with `304` when using an ETag.
-- **CDN.** `s-maxage` gives shared caches a separate freshness window. Send the smaller of 300 seconds and the whole seconds remaining before expiry. Preserve response age and disable stale serving for this route. Test that the CDN configuration actually honors the policy.
+- **public** allows shared caches to store the same paste for multiple readers.
+- **max-age=0** gives the browser zero fresh time. Each normal reuse needs validation, which can go through the CDN. The browser can still keep a copy.
+- **s-maxage=300** gives the CDN a separate freshness window of up to five minutes from generation or validation. At an age of 30 seconds it can answer from its fresh copy. Cap the value at the whole seconds left until paste expiry and preserve response age across cache tiers.
+- **must-revalidate** requires a cache to validate a stale copy before reusing it. The CDN can still serve fresh hits. If the origin is unreachable after it goes stale, the cache must fail that request or obtain a valid replacement. Check lifecycle state and expiry before returning `304`, and verify CDN settings honor the policy.
 - **Limits.** Return terminal responses with `no-store`. A purge controls participating CDN caches. It cannot recall downloaded bytes or still-fresh copies already in unmanaged caches. Measure revocation across the caches you control. A strict cutoff requires a fail-closed revocation check with the consistency needed for the target.
 
 | Other directive | Effect |
