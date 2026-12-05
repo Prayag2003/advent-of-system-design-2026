@@ -10,6 +10,9 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 2 | Rate Limiter | [Design notes](02_rate_limiter/01_README.md) | [Interview questions](02_rate_limiter/02_INTERVIEW_QA.md) | [Challenge solution](02_rate_limiter/03_solution.md) |
 | 3 | Caching: writes, eviction, hot keys, freshness, and layers | [Design notes](03_caching/01_README.md) | [Interview questions](03_caching/02_INTERVIEW_QA.md) | [Challenge solution](03_caching/03_solution.md) |
 | 4 | Pastebin: object storage, CDN caching, and revocation | [Design notes](04_pastebin/01_README.md) | [Interview questions](04_pastebin/02_INTERVIEW_QA.md) | [Design decisions](04_pastebin/03_solution.md) |
+| 5 | RSA and Diffie–Hellman key exchange | [Math notes](05_rsa/01_README.md) | [Practice](05_rsa/01_README.md#6-practice) | [Worked RSA example](05_rsa/01_README.md#4-worked-rsa-example) |
+
+The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes with the Day 1 design.
 
 ### Repository guide
 
