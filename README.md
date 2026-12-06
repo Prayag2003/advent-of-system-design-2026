@@ -11,6 +11,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 3 | Caching: writes, eviction, hot keys, freshness, and layers | [Design notes](03_caching/01_README.md) | [Interview questions](03_caching/02_INTERVIEW_QA.md) | [Challenge solution](03_caching/03_solution.md) |
 | 4 | Pastebin: object storage, CDN caching, and revocation | [Design notes](04_pastebin/01_README.md) | [Interview questions](04_pastebin/02_INTERVIEW_QA.md) | [Design decisions](04_pastebin/03_solution.md) |
 | 5 | RSA and Diffie–Hellman key exchange | [Math notes](05_rsa/01_README.md) | [Practice](05_rsa/01_README.md#6-practice) | [Worked RSA example](05_rsa/01_README.md#4-worked-rsa-example) |
+| 6 | Home feed: fan-out, celebrity accounts, feed sizing, and cursor pagination | [Design notes](06_news_feed/01_README.md) · [Covers](06_news_feed/01_README.md#covers) | [Interview questions](06_news_feed/02_INTERVIEW_QA.md) | [Core answers](06_news_feed/03_solution.md) |
 
 The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes with the Day 1 design.
 
@@ -20,6 +21,7 @@ The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes w
 | --- | --- |
 | [Day write-up guide](docs/DAY_WRITEUP_GUIDE.md) | Reusable structure, diagram conventions, and checklist for adding future days |
 | [Project instructions](AGENTS.md) | Canonical repository location and organization rules for future work |
+| [Lesson author skill](.agents/skills/advent-lesson-author/SKILL.md) | Reusable prompt and workflow for fair, interactive episode lessons |
 
 ## How to use these notes
 

@@ -2,14 +2,6 @@
 
 A shop's database slows down when a sale starts. Design a cache layer that serves popular product data quickly, keeps price updates durable, protects shoppers' private carts, and avoids sending a surge of cache misses to the database.
 
-**Day 3 files:** [Cache Atlas video roadmap](roadmap/index.html) · [Interactive cache lessons](interactive/index.html) · [Design decisions and trade-offs](03_solution.md) · [Interview discussion](02_INTERVIEW_QA.md)
-
-**Recording:** [Edited episode, covers, and post description](media/README.md#episode-exports). The [episode playbook](../docs/EPISODE_PLAYBOOK.md) captures the reusable workflow from Day 3.
-
-**Local video:** [Checkpoint MP4s](media/README.md) cover each eviction policy, the hot-key problem, and the other stops in the [editable strategy project](video-projects/day-03-strategy-clips/README.md).
-
-**OBS recording:** Use the [rounded-square camera mask](media/OBS-Rounded-Square-Mask.png) in **Image Mask/Blend** with **Alpha Mask (Alpha Channel)** selected and **Stretch Image** turned off.
-
 ## 1. Problem and given data
 
 The request path is **Shoppers → App servers → Cache**, with the database behind the cache on a miss. The prompt specifies:
