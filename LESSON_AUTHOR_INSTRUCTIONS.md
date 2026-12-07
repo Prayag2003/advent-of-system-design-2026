@@ -1,0 +1,65 @@
+# Advent of System Design · Reusable lesson brief
+
+Paste this brief into a new chat, followed by the day’s question context. Include the question text, answer options, supplied answers or explanations, sizing numbers, diagrams, and source links when available.
+
+## Use Day 3 as the reference
+
+Work in the Advent of System Design repository. Use **Day 3 · Caching** as the reference for write-up structure, visual storytelling, and packet animation. Use this brief for the current playback, timing, and layout defaults. Inspect these files first.
+
+- `03_caching/01_README.md`, `03_caching/02_INTERVIEW_QA.md`, and `03_caching/03_solution.md`
+- `03_caching/dist/cache-atlas/03_caching/roadmap/index.html` for the working Cache Atlas. Review the bundled `media/Day03-Cache-Read-Path.mp4`, `media/Day03-Write-Through.mp4`, and `media/Day03-Hot-Key.mp4` for the hit/miss comparison, commit before acknowledgment, and changing traffic paths. Inspect each at the start, during a packet move, and after the state change. Read the editable project under `video-projects/day-03-strategy-clips/` within the bundle. If the bundle is absent, check the episode sources under `03_caching/roadmap/` and `03_caching/video-projects/`.
+- `.agents/skills/advent-motion-atlas/SKILL.md` for the repository’s roadmap and animation workflow.
+
+## Turn the supplied questions into a lesson
+
+Extract the scenario, goals, constraints, numbers, and concepts the questions test. Preserve the supplied facts and label design assumptions. Check answer keys and calculations independently. If an answer depends on context, explain the conditions. Connect the concepts with one concrete scenario that can be followed across the lesson.
+
+## Write the three Markdown files
+
+Create or update the relevant `NN_topic/` folder.
+
+1. **`01_README.md`** — Use **Problem → Functional and Non-functional Requirements → Back-of-the-envelope Sizing → High-level Design**. Put the Mermaid architecture and component responsibilities under High-level Design. Then cover APIs, data models, request paths, trade-offs, and failure handling where relevant. Link the roadmap, Q&A, and worked answers.
+2. **`02_INTERVIEW_QA.md`** — Give each numbered question a direct answer and a few precise bullets. Ask the reader to trace a request, size a component, compare designs, or reason through a failure. Include the trade-off or condition that changes the answer.
+3. **`03_solution.md`** — Map each supplied question to its answer and reasoning. Show the calculation steps and explain alternatives where they teach a trade-off. Use compact tables or diagrams when they make the comparison easier to scan.
+
+Start the sizing section in the notes and roadmap card with **Given:** and list each input and unit. Separate prompt facts from assumptions and values derived in earlier steps. In the clip, show the given inputs next to the relevant formula, units, and result. If a reading uses a different input set from the exercise, label the examples separately and use the exercise inputs for its worked answers.
+
+## Build the visual lesson as a roadmap
+
+Use the **Day 3 Cache Atlas pattern** for the interactive layout. Make the roadmap the main entry point, with numbered stops and a focused card for each stop. Keep drag, zoom, Fit, keyboard navigation, a checkpoint list, and watched progress.
+
+- Follow the same opening order as the design write-up. Split functional and non-functional requirements into separate stops when useful. Follow the design overview with topic-specific checkpoints.
+- Give the episode a distinct visual setting. Use subtle shading, color patterns, and relevant landmarks while keeping route lines, labels, and pins easy to read. Carry the palette and materials into the clips. Keep the map header to the episode title and a short topic label. Put gesture instructions in the roadmap README and keep the map controls available.
+
+## Design the checkpoint overlay
+
+- Use a video-first split on desktop, with at least **60% for video** and the remaining space for notes. Aim for roughly **two-thirds video and one-third notes** when the dialog can keep the text column wide enough. Widen the dialog when needed. Fit the entire portrait frame inside its pane while preserving its aspect ratio. On phones, stack the video above the notes and allow the overlay to scroll.
+- Give each card a short setup and usually **three labeled steps**. Use four when the topic has four distinct parts. Start each step with a short bold label and follow it with one or two sentences that explain what happens or why it matters. Name the actor, action, and result. Leave space between steps and add context that the clip has no room to explain. Keep each card focused on a single question.
+- Keep the overlay minimal with a close control, arrow-only previous and next buttons with accessible names, and one compact playback button. Put comparison links and companion write-ups in the roadmap navigation or episode index. Completion updates watched progress automatically. Omit a separate Takeaway panel and manual watched button.
+- Autoplay each clip when its checkpoint opens, including when the learner moves between checkpoints. A click or tap **anywhere on the video** toggles play and pause. Keep the playback button keyboard accessible and allow replay after the clip ends. Pause immediately on close or when changing checkpoints. Use inline playback and mute autoplay as needed by the browser. Present the compact playback control without visible elapsed time, a scrubber, or a loading bar.
+
+## Animate checkpoints like Day 3
+
+- Storyboard the initial state, the action, and the visible result. Target **nine seconds per checkpoint clip** and keep it **under ten seconds** unless the day’s brief specifies a different duration. Use fast packet movement and hold the key result long enough to read. Split a concept across checkpoints when it cannot be explained clearly within the time limit.
+- Use large text and a portrait composition like the Day 3 clips unless the episode calls for another format. Give each beat one short headline and one caption that adds context. Keep the series name, day number, playback timestamps, and progress bars out of the rendered video. Keep time units where they explain the system, such as a 30-second heartbeat interval.
+- Draw recognizable components with depth, labels, and enough spacing for packets and state changes. Keep component positions stable across comparisons. Follow one identifiable message, read, or write. Use distinct cues for requests, writes, acknowledgments, and failures. Show where a lost packet stops and which state survives.
+- Choose each diagram for the question that beat answers. Use a sequence diagram for a protocol handshake, a message list for ordering, a timeline for a timeout, or an architecture view for routing. Show only the components the viewer needs for that beat.
+- Reveal the result when the system produces it. For example, show the commit before the sender’s acknowledgment, show delivery before a read receipt, and keep durable state visible while a device is offline. Give the viewer time to see the changed state. For sizing, keep the inputs, operation, units, and result together.
+- Render and review one representative clip at phone width before exporting the set. Inspect its opening, a frame during movement, and the result. Check that readers can follow the direction and tell what changed. Fix label collisions, repeated elements, and timing that reveals a result early. Review representative frames from every final export and check that each matches its checkpoint card.
+- Keep editable source under `NN_topic/video-projects/` and final checkpoint MP4s under `NN_topic/media/`. Link assets by relative path. Include the roadmap, notes, and referenced clips in a runnable static build.
+
+## Verify and hand back
+
+Open the built roadmap. Check chapter order, map controls, keyboard navigation, the desktop video-to-notes split, and the stacked layout on a narrow screen. Confirm that each clip autoplays, clicking or tapping the video pauses and resumes, the playback button works with the keyboard, and closing or switching checkpoints pauses the old clip. Confirm that playback completion updates watched progress.
+
+Check every exported clip’s duration and the bundled media and write-up links. Cross-check numbers, inputs, units, and terms across the notes and animations. Update the root README’s day row and the episode index. Return links to the roadmap and all three write-ups.
+
+## Context for this run
+
+```text
+Day and topic:
+Question context, options, and given answers:
+Numbers, constraints, and examples:
+Source links or attachments:
+Any episode-specific changes:
+```

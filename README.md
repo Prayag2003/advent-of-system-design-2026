@@ -12,6 +12,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 4 | Pastebin: object storage, CDN caching, and revocation | [Design notes](04_pastebin/01_README.md) | [Interview questions](04_pastebin/02_INTERVIEW_QA.md) | [Design decisions](04_pastebin/03_solution.md) |
 | 5 | RSA and Diffie–Hellman key exchange | [Math notes](05_rsa/01_README.md) | [Practice](05_rsa/01_README.md#6-practice) | [Worked RSA example](05_rsa/01_README.md#4-worked-rsa-example) |
 | 6 | Home feed: fan-out, celebrity accounts, feed sizing, and cursor pagination | [Design notes](06_news_feed/01_README.md) · [Covers](06_news_feed/01_README.md#covers) | [Interview questions](06_news_feed/02_INTERVIEW_QA.md) | [Core answers](06_news_feed/03_solution.md) |
+| 7 | Chat app: WebSockets, receipts, offline sync, presence, and routing | [Design notes](07_chat_app/01_README.md) | [Interview questions](07_chat_app/02_INTERVIEW_QA.md) | [Core answers](07_chat_app/03_solution.md) |
 
 The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes with the Day 1 design.
 
@@ -21,7 +22,7 @@ The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes w
 | --- | --- |
 | [Day write-up guide](docs/DAY_WRITEUP_GUIDE.md) | Reusable structure, diagram conventions, and checklist for adding future days |
 | [Project instructions](AGENTS.md) | Canonical repository location and organization rules for future work |
-| [Lesson author skill](.agents/skills/advent-lesson-author/SKILL.md) | Reusable prompt and workflow for fair, interactive episode lessons |
+| [Reusable lesson instructions](LESSON_AUTHOR_INSTRUCTIONS.md) | Paste-ready brief for write-ups and animated lessons modeled on Day 3 |
 
 ## How to use these notes
 
@@ -29,4 +30,4 @@ Start with each day's design notes for the problem, requirements, estimates, HLD
 
 ## Adding a day
 
-Use the [day write-up guide](docs/DAY_WRITEUP_GUIDE.md) and link each new day's three writeups in the table. Store source recordings and exports under the relevant day's `media/` directory and editable projects under `video-projects/`. Git ignores these directories by default. Day 3 has explicit exceptions for the final checkpoint clips, the editable animation project, and the OBS mask.
+Use the [day write-up guide](docs/DAY_WRITEUP_GUIDE.md) and link each new day's three writeups in the table. Store source recordings and exports under the relevant day's `media/` directory and editable projects under `video-projects/`. Git ignores these directories by default. Day 7 has explicit exceptions for the Chat App source and final checkpoint clips.
