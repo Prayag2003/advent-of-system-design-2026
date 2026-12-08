@@ -48,6 +48,53 @@ Use the **Day 3 Cache Atlas pattern** for the interactive layout. Make the roadm
 - Render and review one representative clip at phone width before exporting the set. Inspect its opening, a frame during movement, and the result. Check that readers can follow the direction and tell what changed. Fix label collisions, repeated elements, and timing that reveals a result early. Review representative frames from every final export and check that each matches its checkpoint card.
 - Keep editable source under `NN_topic/video-projects/` and final checkpoint MP4s under `NN_topic/media/`. Link assets by relative path. Include the roadmap, notes, and referenced clips in a runnable static build.
 
+## Prepare captions and thumbnails for publishing
+
+Use this section when the brief calls for publishing assets. Read the [episode playbook](docs/EPISODE_PLAYBOOK.md) and the day's notes, then check the finished cut for each requested platform. Use the actual examples, terms, and numbers shown in that cut. The lesson notes can supply context for the hook.
+
+### Write two ready-to-paste captions
+
+- **YouTube.** Keep the Day 06 format. Open with “Welcome to Day NN of Advent of System Design! 🎄” and follow with a sentence that states the viewer’s problem. Include a **My Social Handles** block with the creator’s approved links. List four to seven specific topics from the video, then state what the viewer will understand by the end. Close with the series subscribe line and a few relevant hashtags. Add a lesson link if there is a public URL.
+- **Instagram.** Lead with a concrete question or scenario from the clip. Name the day and topic, then explain what the demo shows in one or two sentences. End with a design question people can answer in the comments and a few relevant hashtags. Use “link in bio” only if the destination is available there.
+- **Check the copy.** Match the day number, topic, examples, and claims to the finished cut for each platform. Use the links supplied by the creator or recorded in the [channel folder](channel/). Omit links without a confirmed destination. Keep the captions short enough to scan.
+
+```text
+YouTube
+Welcome to Day NN of Advent of System Design! 🎄
+
+[One sentence about the problem this video solves.]
+
+My Social Handles
+- [Platform] [Approved URL]
+
+- [Specific topic shown in the video]
+- [Another topic shown in the video]
+
+[What the viewer will understand by the end.]
+Subscribe to follow the Advent of System Design series.
+
+#AdventOfSystemDesign #SystemDesign #[Topic]
+
+Instagram
+[Concrete question or scenario from the clip.]
+
+Day NN of Advent of System Design · [Topic] 🎄
+[One or two sentences about what the demo shows.]
+
+[Specific design question for the comments.]
+
+#AdventOfSystemDesign #SystemDesign #[Topic]
+```
+
+### Make the YouTube thumbnail and Instagram cover
+
+1. **Start with the assets.** Open the episode’s recording and any supplied artwork. Use the latest approved photo and cover direction. Use a genuine closed-mouth smile from a real photo or an unaltered frame from a recording. Keep the presenter’s expression intact. Crop, frame, and match color around the portrait.
+2. **Build around one idea.** Use a short, high-contrast topic title and one recognizable visual from the demo. Use [Day 2](02_rate_limiter/01_README.md) as a reference for title hierarchy and presenter framing. Give the episode its own palette. On a chat cover, align each participant’s messages to a different side so the exchange reads as a conversation.
+3. **Compose for each platform.** Use a landscape 16:9 layout for YouTube. Recompose a requested Instagram Reel cover at 9:16, with the face, title, and main visual in the center area that survives the profile preview crop. Check both previews at phone size for readable text, a clear expression, and a recognizable main visual.
+4. **Save the reusable source.** Put the final artwork and any episode-specific reference images in `NN_topic/media/`. Keep the editable cover project under `NN_topic/video-projects/`. Record the source photo or recording path and timestamp, the crop, title, and export steps in the project README.
+
+Save the ready-to-paste copy as `YouTube-description.txt` and `Instagram-caption.txt` in `NN_topic/media/`. Link the finished copy and artwork from the episode index and update the root README’s day row so the publishing assets are easy to find.
+
 ## Verify and hand back
 
 Open the built roadmap. Check chapter order, map controls, keyboard navigation, the desktop video-to-notes split, and the stacked layout on a narrow screen. Confirm that each clip autoplays, clicking or tapping the video pauses and resumes, the playback button works with the keyboard, and closing or switching checkpoints pauses the old clip. Confirm that playback completion updates watched progress.
@@ -62,4 +109,6 @@ Question context, options, and given answers:
 Numbers, constraints, and examples:
 Source links or attachments:
 Any episode-specific changes:
+Publishing assets requested (YouTube, Instagram, or both):
+Approved presenter photo or recording, artwork, and public links:
 ```
