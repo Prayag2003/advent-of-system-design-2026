@@ -19,14 +19,14 @@ Follow Seat A12. Maya and Ravi both see it available and request it from differe
 
 ### Non-functional requirements
 
-- **Inventory correctness.** A seat can have at most one successful sale. Every inventory mutation uses the authoritative database.
-- **Availability during the rush.** Keep the sale site and queue responsive while checkout remains within its measured capacity.
-- **Predictable admission.** Admit fans in queue order as capacity allows. Use arrival order assigned by the queue as the fairness rule.
-- **Recoverability.** A retry or delayed payment callback must resolve to the same order outcome without creating a second charge or ticket.
+- **Inventory correctness.** Zero double bookings. The authoritative seat row can have at most one successful sale.
+- **Availability during the rush.** Keep the sale site and waiting room responsive at the estimated opening-minute average of **≈333,333 incoming requests/s**. Load-test bursts above that average.
+- **Predictable admission.** Admit fans in arrival order at checkout’s measured pace. The worked example yields **500 fans/s before headroom**, assuming checkout handles 3,000 requests/s and each admitted fan generates six checkout requests. Use load tests to set the actual rate.
+- **Recoverability.** Resolve retries and delayed callbacks to the same order outcome, with **zero duplicate charges or tickets**.
 
 The lesson deals with one seat per order. Group bookings, cancellations after sale, and resale are outside this design.
 
-## 3. Back-of-the-envelope sizing
+## 3. Back of the envelope
 
 **Given:**
 

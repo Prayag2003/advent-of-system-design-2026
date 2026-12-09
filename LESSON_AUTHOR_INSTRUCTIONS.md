@@ -12,11 +12,11 @@ Use this brief with the day's prompt. A daily lesson consists of three Markdown 
 
 | File | What it contains |
 | --- | --- |
-| `NN_topic/01_README.md` | Problem, functional and non-functional requirements, back-of-the-envelope sizing, and high-level design, in that order. Put the Mermaid diagram and component responsibilities under high-level design. Add API and data model sketches, request paths, and relevant failure cases or trade-offs. |
+| `NN_topic/01_README.md` | Problem, functional and non-functional requirements, **Back of the envelope**, and high-level design, in that order. Put the Mermaid diagram and component responsibilities under high-level design. Add API and data model sketches, request paths, and relevant failure cases or trade-offs. |
 | `NN_topic/02_INTERVIEW_QA.md` | Numbered interview questions. Give a direct answer with a few points about the reasoning, trade-off, or condition that changes it. Include request tracing, sizing, or failure scenarios where relevant. |
 | `NN_topic/03_solution.md` | Worked answers in the order of the original questions. Include answer choices where supplied, show the calculation steps, and explain why alternatives fail when that teaches something. |
 
-Begin sizing with **Given:** and list the inputs and units. Label assumptions and derived values. If a source uses a different example, keep its numbers separate from the exercise's worked answer.
+Begin **Back of the envelope** with **Given:** and list the inputs and units. Use supported figures in the non-functional requirements. Label assumptions and derived values. If a source uses a different example, keep its numbers separate from the exercise's worked answer.
 
 ## Check and index
 
