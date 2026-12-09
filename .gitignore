@@ -21,4 +21,8 @@ media/
 channel/
 scripts/
 docs/
+!/docs/
+/docs/*
+!/docs/DAY_WRITEUP_GUIDE.md
+!/docs/EPISODE_PLAYBOOK.md
 dist/

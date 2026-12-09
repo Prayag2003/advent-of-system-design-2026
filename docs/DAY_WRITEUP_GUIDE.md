@@ -1,45 +1,40 @@
 # Day write-up guide
 
-Use this guide for each new Advent problem so the notes stay consistent and useful for interview practice.
+Each day has three Markdown files in `NN_topic/`. The [daily authoring instructions](../LESSON_AUTHOR_INSTRUCTIONS.md) give the repeatable workflow.
 
-## Suggested structure
+## 01_README.md · Design notes
 
-1. **Problem and given data**: preserve the prompt's exact inputs; label any added assumptions.
-2. **Requirements**: separate functional requirements from non-functional goals. State what is out of scope.
-3. **Back-of-the-envelope**: show the formula, units, and result. Include average rates, storage over retention, and peak assumptions when available.
-4. **API and data model**: include only interfaces and fields needed to explain the design.
-5. **High-level design**: include an architecture diagram, then explain each component's role, data ownership, and important interactions.
-6. **End-to-end journeys**: walk through request and response steps for core operations (for example, create, read, update, delete); include success and relevant failure paths.
-7. **Data model**: show the minimum entities/keys needed to make the design concrete.
-8. **Interview Q&A file**: keep practice questions and suggested answers in a separate, clearly named file such as `INTERVIEW_QA.md`. Number questions, answer directly, and explain key trade-offs and failure cases.
-9. **Scaling, reliability, and operations**: cover bottlenecks, hot keys, retries, consistency, and observability where relevant.
-10. **Open questions / assumptions**: record decisions the prompt leaves unspecified.
+Use this order to make the design easy to explain in an interview.
 
-## File layout and navigation
+1. **Problem.** Describe the scenario and what the system must accomplish. Use a concrete example that can carry through the write-up.
+2. **Requirements.** Separate functional behavior from non-functional goals. State any scope limits or design assumptions that change the answer.
+3. **Back-of-the-envelope sizing.** Start with **Given:**. List inputs and units, then show the formulas, conversions, and results. Distinguish averages, peaks, and estimates. Identify what the prompt leaves unspecified.
+4. **High-level design.** Put the Mermaid architecture diagram here. Name component responsibilities, data ownership, and the boundaries where requests or events cross services.
+5. **API and data model.** Sketch the interfaces, keys, and state transitions needed to explain the design. Include constraints or atomic operations when correctness depends on them.
+6. **Request paths and trade-offs.** Walk through a successful request and the failures that matter. Explain behavior on retries, concurrency, or dependency failure where relevant. Record open questions without inventing requirements for the prompt.
 
-- Use the numbered day README for the problem, requirements, estimates, API, HLD, and request journeys.
-- Put interview prompts and answers in a separate numbered Q&A file, linked from the day README.
-- When useful, add a numbered `03_solution.md` for a concise, direct solution to the original prompt's core questions. Link it from the README and Q&A rather than duplicating detailed explanations.
-- Keep the root README as the contents index. For each day, list the README first, then Q&A, then solution, with a short topic summary.
-- Link back from the Q&A file to the design notes. Keep links relative so the repository remains portable.
+## 02_INTERVIEW_QA.md · Interview questions
 
-## Writing and diagrams
+Number the questions. Give a direct answer and a few points that explain the reasoning. Mix sizing, request tracing, comparisons, and failure cases as the day calls for. State the condition that could change the answer.
 
-- Keep answers concise, but retain the reasoning and the important caveats. Prefer a direct answer followed by the key reason and trade-off.
-- Distinguish prompt facts from design assumptions and recommendations.
-- Use Markdown tables for compact comparisons and fenced `mermaid` blocks for flows, architecture, and lifecycle diagrams. Keep diagrams readable when rendered on GitHub.
-- Avoid presenting illustrative numbers as guarantees. Name units and whether storage uses decimal TB or binary TiB.
-- Explain choices in terms of requirements; don't present a technology name as the design by itself.
-- Prefer generally valid HTTP and distributed-systems behavior. Call out browser/proxy caching and delivery semantics where they affect correctness.
+## 03_solution.md · Core answers
 
-## Checklist
+Map each answer to the corresponding original question, using the supplied order. Include the answer choice when the prompt gives one. Show calculations and why alternatives fail where useful. Keep follow-up interview material in the Q&A.
 
-- [ ] The page has a descriptive title and is linked from the root README.
-- [ ] Prompt inputs and additional assumptions are clearly separated.
-- [ ] Every calculation includes its formula, units, and a sanity check.
-- [ ] Functional and non-functional requirements are explicit.
-- [ ] The HLD explains component responsibilities and how data moves between them.
-- [ ] Core operations have an end-to-end request/response journey, including important failure paths.
-- [ ] Q&A is in a separate numbered file, linked from both the day page and root index.
-- [ ] Diagrams have labels and agree with the written request flow.
-- [ ] Trade-offs, failure cases, and unresolved requirements are visible.
+## Indexing
+
+Cross-link the three files with relative paths. Keep one root README row per day, with the three links in this order.
+
+~~~markdown
+| NN | Topic: short description | [Design notes](NN_topic/01_README.md) | [Interview questions](NN_topic/02_INTERVIEW_QA.md) | [Core answers](NN_topic/03_solution.md) |
+~~~
+
+Link any requested slides, roadmaps, or media from the day's design notes. Use the [episode playbook](EPISODE_PLAYBOOK.md) for that work.
+
+## Review before handing back
+
+- [ ] Given facts, assumptions, and estimates are distinct. Units and calculations agree across all three files.
+- [ ] The diagram matches the written request flow and shows the authoritative state where applicable.
+- [ ] The Q&A includes the trade-offs or failure cases that change the design.
+- [ ] The worked answers cover the original questions in order.
+- [ ] The three write-ups link to one another. The root index row has exactly three links and they resolve.
