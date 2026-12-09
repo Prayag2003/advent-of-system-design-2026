@@ -14,7 +14,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 6 | Home feed: fan-out, celebrity accounts, feed sizing, and cursor pagination | [Design notes](06_news_feed/01_README.md) · [Covers](06_news_feed/01_README.md#covers) | [Interview questions](06_news_feed/02_INTERVIEW_QA.md) | [Core answers](06_news_feed/03_solution.md) |
 | 7 | Chat app: WebSockets, receipts, offline sync, presence, and routing | [Design notes](07_chat_app/01_README.md) | [Interview questions](07_chat_app/02_INTERVIEW_QA.md) | [Core answers](07_chat_app/03_solution.md) |
 | 8 | Notifications: Observer pattern, APNs and FCM, SQS visibility and ACK, deduplication, and delivery policy | [Design notes](08_push_notifications/01_README.md) · [Roadmap](08_push_notifications/roadmap/index.html) | [Interview questions](08_push_notifications/02_INTERVIEW_QA.md) | [Core answers](08_push_notifications/03_solution.md) |
-| 9 | Ticket sale: waiting room, atomic holds, expiry, and payment races | [Design notes](09_ticket_sales/01_README.md) · [Roadmap](09_ticket_sales/roadmap/index.html) · [Box-office slides](09_ticket_sales/slides/index.html) | [Interview questions](09_ticket_sales/02_INTERVIEW_QA.md) | [Core answers](09_ticket_sales/03_solution.md) |
+| 9 | Online ticket sale: waiting room, atomic holds, Redis, and payment races | [Design notes](09_ticket_sales/01_README.md) · [Roadmap](09_ticket_sales/roadmap/index.html) · [Box-office slides](09_ticket_sales/slides/index.html) | [Interview questions](09_ticket_sales/02_INTERVIEW_QA.md) | [Core answers](09_ticket_sales/03_solution.md) |
 
 The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes with the Day 1 design.
 

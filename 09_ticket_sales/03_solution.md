@@ -14,6 +14,8 @@
 
 The exercise sketch is `UPDATE seats SET holder = 7 WHERE id = 12 AND holder IS NULL`. The database tests availability as part of the write. One committed row grants the seat to the winner. A competing update gets zero rows once the predicate fails. The full design adds event scope, a unique hold ID, expiry and a terminal sold state.
 
+With Redis as an optional first check, `SET seat:hold:tour-1:A12 hold-maya-7f2 NX EX 600` lets one attempt create the temporary key on the current primary. Checkout still runs the guarded SQL update before granting a hold. [Redis example and safe release](01_README.md#redis-as-a-first-check-for-competing-holds)
+
 | Choice | Reason |
 | --- | --- |
 | A · App server memory lock | Maya and Ravi hit different servers. Each server can acquire its own lock. |

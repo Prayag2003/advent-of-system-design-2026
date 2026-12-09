@@ -50,3 +50,27 @@
 - Fence the old writer so the two writers cannot sell the same seat independently.
 - Preserve acknowledged commits. Use the order and idempotency record to resolve a lost response.
 - Keep the waiting room available during the pause. The availability trade-off is checkout waiting time.
+
+## 7. How would Redis help if two checkout servers claim A12?
+
+**Answer.** Try `SET seat:hold:tour-1:A12 hold-maya-7f2 NX EX 600`, then run the guarded database update if Redis returns `OK`.
+
+- `NX` accepts one key creation while the key is present. `EX 600` gives the claim a ten-minute TTL.
+- A Redis failover or an expired key can admit another attempt. The database still decides who gets the seat.
+- Release the key with an atomic token check so an older request cannot delete a newer claim. [Redis command and release script](01_README.md#redis-as-a-first-check-for-competing-holds)
+
+## 8. How would you hold four adjacent seats for one order?
+
+**Answer.** Validate and hold all four rows in one transaction, then start payment after commit.
+
+- Lock the rows in a consistent order to reduce deadlocks.
+- Roll back if any seat cannot be held. Give the buyer a clear conflict and refresh the affected section.
+- Booking across inventory shards requires coordination. Restricting a group to one section can keep the seat writes under one transaction.
+
+## 9. How do you keep browsers from overwhelming the queue and the seat map?
+
+**Answer.** Isolate queue status and seat-map reads from checkout writes.
+
+- Resume a queue position across refreshes and validate a session-bound admission pass before creating holds.
+- Serve layout and batched availability updates by section. Claim a seat on the authoritative writer even when the browser says it is available.
+- Apply limits by buyer or session. Use IP signals carefully when many legitimate fans share a network.

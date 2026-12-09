@@ -4,7 +4,7 @@
 
 ## 1. Problem
 
-The biggest stadium tour of the year goes on sale at **10:00**. Last year the site sold some seats twice before it fell over. This year, each numbered seat has one inventory row, fans can hold a seat while they pay, and the sale has to stay available through the opening rush.
+Tickets for the biggest stadium tour of the year go on sale **online at 10:00**. Last year the site sold some seats twice before it fell over. This year, each numbered seat has one inventory row, fans can hold a seat while they pay, and the website has to stay available through the opening rush.
 
 Follow Seat A12. Maya and Ravi both see it available and request it from different checkout servers. The database must choose a single winner. If Maya leaves or her payment arrives too late, Ravi should be able to claim the released seat.
 
@@ -30,7 +30,7 @@ The lesson deals with one seat per order. Group bookings, cancellations after sa
 
 **Given:**
 
-- Fans at 10:00 · **2,000,000 fans**
+- Fans online at 10:00 · **2,000,000 fans**
 - Requests per fan in the first minute · **10 requests/fan**
 - First-minute window · **60 seconds**
 - Seat hold · **10 minutes (600 seconds)**
@@ -48,9 +48,10 @@ This is an average across the opening minute. Individual seconds can run higher.
 
 ~~~mermaid
 flowchart LR
-  F[Fans at 10:00] --> S[Sale site at the edge]
+  F[Fans visit the website at 10:00] --> S[Sale site at the edge]
   S --> W[Waiting room]
   W -->|Signed admission pass| C[Checkout]
+  C -.->|Optional claim filter| R[(Redis)]
   C -->|Conditional writes| D[(Seats, one row per seat)]
   C <-->|Payment attempt and verified result| P[Payment provider]
   C <--> O[(Orders and payment attempts)]
@@ -61,6 +62,7 @@ flowchart LR
 | Sale site | Serve static pages and indicative seat maps at the edge. Send fans to the waiting room before checkout. |
 | Waiting room | Assign a stable position per sale session. Admit the front of the queue at a controlled rate and issue a signed, short-lived pass scoped to the sale and session. |
 | Checkout | Validate admission on new checkout entry and hold requests. Apply session limits, own the order workflow, and protect capacity for existing holds and verified payment callbacks. |
+| Redis, optional | Reject many concurrent attempts early with a short-lived key per event and seat. |
 | Seat database | Store one row per `(event_id, seat_id)`. Serialize competing writes on that row and return the result of each conditional change. |
 | Orders and payments | Persist the hold ID, order ID, payment attempt and outcome. Reuse stable keys for retries and reconcile ambiguous provider outcomes. Keep orders and inventory in the same transactional store for finalization. |
 
@@ -102,6 +104,28 @@ RETURNING hold_id, held_until;
 
 One committed row grants the hold. Zero rows means the seat was unavailable. At PostgreSQL’s Read Committed isolation level, a concurrent updater waits for the first writer and reevaluates its predicate against the updated row after that writer commits. Keep the transaction short and persist the idempotency result with the hold. Start payment after the transaction commits. [PostgreSQL transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)
 
+### Redis as a first check for competing holds
+
+Use a single Redis command to acquire a temporary claim before running the database update. The key identifies one seat at one event. The value is a unique hold token.
+
+~~~redis
+SET seat:hold:tour-1:A12 hold-maya-7f2 NX EX 600
+~~~
+
+- **`NX`** creates the key only if it is absent. Two competing commands against the same Redis primary can get at most one `OK` while that key remains present. A nil result means a claim already exists.
+- **`EX 600`** sets a 600-second TTL in the same command. Redis starts this clock when it sets the key. The database sets its own deadline and remains the authority on when a committed hold expires.
+- **After `OK`**, run the conditional SQL update. Only its committed result grants the hold. If Redis loses the key during failover, its TTL expires, or a timeout makes its result uncertain, the database still serializes claims. During a Redis outage, the guarded SQL path can run under the same admission limits if the database has capacity.
+
+[Redis SET command](https://redis.io/docs/latest/commands/set/) · [Redis lock ownership and failover](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)
+
+If the SQL claim fails or the database confirms a cancellation, remove the Redis key only when it still carries that token. This comparison and deletion run atomically. A stalled request for Maya cannot delete a key Ravi acquired after her lease expired.
+
+~~~redis
+EVAL "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end" 1 seat:hold:tour-1:A12 hold-maya-7f2
+~~~
+
+On a lost SQL response, resolve the original idempotency key before deciding whether to release the Redis claim. A payment callback uses the durable hold ID and order state even when the Redis key is gone. [Redis lock release pattern](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)
+
 ## 6. Request paths
 
 ### Happy path · Maya buys A12
@@ -136,7 +160,16 @@ Use a waiting room for paced admission and stable queue order. A CDN helps serve
 
 Track queue age, join and poll rates, admission rate, active checkout sessions, database latency and lock waits, hold conflicts and expirations, and orders stuck in payment reconciliation.
 
-## 8. Design assumptions to confirm
+## 8. Follow-up topics
+
+| Follow-up | Design choice |
+| --- | --- |
+| Seat-map freshness | Cache the venue layout at the edge. Serve short-lived availability snapshots by section and batch updates to avoid one poll per fan per seat. If a snapshot is stale, return a conflict on the guarded hold and refresh that section. |
+| Bot resistance and queue fairness | Bind one queue ticket and admission pass to the sale session. Enforce purchase limits per eligible buyer or account, with IP-based limits as a secondary signal. Decide how to order pre-opening arrivals and give reconnecting fans a way to resume their position. |
+| Multi-seat bookings | If the product offers them, acquire row locks in a consistent seat order and validate all seats before committing one transaction. Roll back the entire hold if any seat is unavailable. Keep the external payment call outside the transaction. [PostgreSQL locking and deadlocks](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-DEADLOCKS) |
+| One hot event | Partition independent events by event ID. If one event still exceeds a single inventory writer’s capacity, measure per-section contention and consider section-level routing. Keep each seat under one write authority and account for the cost of cross-section group holds. |
+
+## 9. Design assumptions to confirm
 
 - How many seats and events are live at once?
 - What checkout request mix, concurrency, and payment latency does load testing show?
