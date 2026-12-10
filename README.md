@@ -15,6 +15,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 7 | Chat app: WebSockets, receipts, offline sync, presence, and routing | [Design notes](07_chat_app/01_README.md) | [Interview questions](07_chat_app/02_INTERVIEW_QA.md) | [Core answers](07_chat_app/03_solution.md) |
 | 8 | Notifications: Observer pattern, APNs and FCM, SQS visibility and ACK, deduplication, and delivery policy | [Design notes](08_push_notifications/01_README.md) | [Interview questions](08_push_notifications/02_INTERVIEW_QA.md) | [Core answers](08_push_notifications/03_solution.md) |
 | 9 | Online ticket sale: waiting room, atomic holds, Redis, and payment races | [Design notes](09_ticket_sales/01_README.md) | [Interview questions](09_ticket_sales/02_INTERVIEW_QA.md) | [Core answers](09_ticket_sales/03_solution.md) |
+| 10 | Search autocomplete: trie, prefix ranking, and language-aware suggestions | [Design notes](10_search_autocomplete/01_README.md) | [Interview questions](10_search_autocomplete/02_INTERVIEW_QA.md) | [Core answers](10_search_autocomplete/03_solution.md) |
 
 The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes with the Day 1 design.
 

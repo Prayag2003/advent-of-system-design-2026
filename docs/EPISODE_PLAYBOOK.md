@@ -9,6 +9,7 @@ Use this playbook when the user requests a roadmap, slides, a recording edit, co
 - Give each episode a distinct setting, a light base, and dark labels. Avoid green-led palettes. Let the route follow the scene's edges when that fits the setting. Treat scene artwork as an illustration and keep the actual system behavior explicit in the lesson.
 - Keep drag, scroll and pinch zoom, keyboard navigation, a checkpoint list, and watched progress. Use **0** to fit and **+** and **−** to zoom when the map is focused. Keep the lower-left corner clear. Document the controls in the roadmap README.
 - Use a video-first overlay. Give video at least 60% of the desktop split while retaining a readable notes column. Fit the full frame with small margins. Stack video above the notes and allow scrolling on phones. Give each checkpoint a short setup and usually three labeled steps.
+- Match the right-hand checkpoint notes in slides, opening graphics, and rendered videos. Use the same system sans-serif for titles, labels, figures, and captions. Use size and weight to distinguish headings from body text. Match the notes pane's monospace style for code and commands. On macOS, the renderer can use the local system fonts for both.
 - Autoplay clips on open and when moving between checkpoints. Clicking or tapping the video toggles playback. Keep one keyboard-accessible playback button with replay, previous and next arrows, and a close control. Pause on close or switch. Count the static Design Doc on open and a clip when it ends.
 - Keep the static build runnable with the notes and referenced assets. Verify the route, controls, overlay, and playback at desktop and phone widths. Use relative paths so the bundle works when moved.
 
@@ -33,8 +34,16 @@ Use this playbook when the user requests a roadmap, slides, a recording edit, co
 
 ## Publishing copy
 
-- **YouTube.** Use the Day 6 format. Open with “Welcome to Day NN of Advent of System Design! 🎄” and state the viewer's problem. Include approved social links, four to seven topics covered in the cut, what the viewer will learn, and the series subscribe line. Add the lesson link when it has a public destination.
-- **Instagram.** Lead with the viewer's problem or a concrete question. Name the day and topic, describe the demo in one or two sentences, and end with a question for the comments. Use “link in bio” when the destination is available there.
-- Match the finished cut's terms, examples, and numbers. Save requested copy as `YouTube-description.txt` or `Instagram-caption.txt` under the episode's `media/` folder. Keep channel-level copy in `channel/`.
+- **YouTube.** Follow the supplied sample's structure. Open with “Welcome to Day NN of Advent of System Design! 🎄” and state the viewer's problem. Include a **My Social Handles** block, four to seven topics from the episode, what the viewer will learn, and a series subscribe line.
+- **Instagram.** Lead with the viewer's problem or a concrete question. Name the day and topic, describe the demo briefly, and close with a question for the comments. Use “link in bio” when the destination is available there.
+- Use direct links for the creator's approved profiles, such as LinkedIn, Instagram, GitHub, and Chess.com, when supplied or recorded in `channel/`. Include the Day's design notes when the public URL is verified. Use plain URLs in the ready-to-paste files.
+- Match the episode's terms, examples, and numbers. Save the requested descriptions as `YouTube-description.txt` and `Instagram-caption.txt` under the episode's `media/` folder. Keep reusable channel copy in `channel/`; do not add YouTube-description links to lesson READMEs.
 
-Link the requested assets from the episode's design notes. The root README row links to the three daily write-ups.
+### YouTube chapters
+
+- Build chapters from the actual final recording or published cut, not from an imagined outline. Inspect the source with `ffprobe` and verify each boundary on the video at the nearest second.
+- Start with `00:00`, use ascending `MM:SS` values, include at least three chapters, and keep each chapter long enough to be useful. Chapter titles should describe the section that begins at that timestamp.
+- If only the original recording is available, use it as the source of truth and record that choice in the episode's media README. If the final upload is later re-edited, re-time the chapters before publishing.
+- Keep chapters in the ready-to-paste `media/YouTube-description.txt` and run a final check for monotonic timestamps, valid duration, and links before handing off the episode.
+
+The root README row links only to the three daily write-ups.

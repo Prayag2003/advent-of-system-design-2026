@@ -22,7 +22,13 @@ Begin **Back of the envelope** with **Given:** and list the inputs and units. Us
 
 - Cross-link the three write-ups. Check that the diagrams, request paths, examples, units, and conclusions agree.
 - Add or update the day row in the root README with **Design notes**, **Interview questions**, and **Core answers**, in that order.
-- Return links to the three write-ups. For explicitly requested episode assets, use the [episode playbook](docs/EPISODE_PLAYBOOK.md) and index the assets from the day's design notes.
+- Return links to the three write-ups. For explicitly requested episode assets, follow the typography and publishing-copy conventions in the [episode playbook](docs/EPISODE_PLAYBOOK.md). Keep publishing-copy files in the episode's `media/` directory, but do not add YouTube-description links to lesson READMEs.
+
+## Publishing-copy quality check
+
+- When a YouTube description is requested, include a `Chapters` block with `00:00` as the first line and ascending `MM:SS` timestamps that match the actual recording or final published cut. Use at least three chapters, keep chapter titles tied to visible or narrated topic changes, and do not guess from clip names alone.
+- Verify every timestamp against the episode media before saving `media/YouTube-description.txt`. Keep the description paste-ready with the approved social links, the verified design-notes URL, topic bullets, subscribe line, and tags.
+- If the source recording and final upload differ, use the final upload when it is available and note the source used in the episode media README. Recheck timestamps after any re-edit.
 
 ## Context for this run
 
