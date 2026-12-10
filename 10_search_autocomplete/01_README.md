@@ -1,4 +1,4 @@
-# Day NN: Search Autocomplete (Typeahead)
+# Day 10: Search Autocomplete (Typeahead)
 
 [Interview questions](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md) · [Back to the series index](../README.md)
 
