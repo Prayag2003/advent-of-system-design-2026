@@ -18,7 +18,6 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 10 | Search autocomplete: trie, prefix ranking, and language-aware suggestions | [Design notes](10_search_autocomplete/01_README.md) | [Interview questions](10_search_autocomplete/02_INTERVIEW_QA.md) | [Core answers](10_search_autocomplete/03_solution.md) |
 | 11 | Snowflake IDs: local generation, bit allocation, and clock rollback | [Design notes](11_snowflake_ids/01_README.md) | [Interview questions](11_snowflake_ids/02_INTERVIEW_QA.md) | [Core answers](11_snowflake_ids/03_solution.md) |
 
-The [URL shortener checkpoint recap](05_url_shortener_recap/01_README.md) goes with the Day 1 design.
 
 ### Repository guide
 
