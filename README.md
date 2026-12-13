@@ -18,6 +18,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 10 | Search autocomplete: trie, prefix ranking, and language-aware suggestions | [Design notes](10_search_autocomplete/01_README.md) | [Interview questions](10_search_autocomplete/02_INTERVIEW_QA.md) | [Core answers](10_search_autocomplete/03_solution.md) |
 | 11 | Snowflake IDs: local generation, bit allocation, and clock rollback | [Design notes](11_snowflake_ids/01_README.md) | [Interview questions](11_snowflake_ids/02_INTERVIEW_QA.md) | [Core answers](11_snowflake_ids/03_solution.md) |
 | 12 | Video streaming: encoding, CDN delivery, adaptive bitrate, and resume playback | [Design notes](12_video_streaming/01_README.md) | [Interview questions](12_video_streaming/02_INTERVIEW_QA.md) | [Core answers](12_video_streaming/03_solution.md) |
+| 13 | Ride sharing: geohash, H3, live driver locations, and atomic dispatch | [Design notes](13_ride_sharing/01_README.md) | [Interview questions](13_ride_sharing/02_INTERVIEW_QA.md) | [Core answers](13_ride_sharing/03_solution.md) |
 
 
 ### Repository guide
