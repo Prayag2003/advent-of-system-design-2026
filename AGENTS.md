@@ -14,7 +14,7 @@ Add or update one root README row with those three links in order. Use relative 
 
 ## Requested episode assets
 
-Follow the [episode playbook](docs/EPISODE_PLAYBOOK.md) when the user explicitly requests slides, a roadmap, a video edit, cover artwork, or publishing copy. Use the [Advent Motion Atlas skill](.agents/skills/advent-motion-atlas/SKILL.md) for roadmaps and the repo-scoped `.agents/skills/hyperframes-reel/SKILL.md` for narrated edits. Keep source and exports under the day's `media/` directory and editable projects under `video-projects/`. Reuse the original footage by relative path. Keep reusable workflow instructions and scripts in `.agents/skills/` and channel-level copy in `channel/`.
+Follow the [episode playbook](.claude/EPISODE_PLAYBOOK.md) when the user explicitly requests slides, a roadmap, a video edit, cover artwork, or publishing copy. Use the [Advent Motion Atlas skill](.agents/skills/advent-motion-atlas/SKILL.md) for roadmaps and the repo-scoped `.agents/skills/hyperframes-reel/SKILL.md` for narrated edits. Keep source and exports under the day's `media/` directory and editable projects under `video-projects/`. Reuse the original footage by relative path. Keep reusable workflow instructions and scripts in `.agents/skills/` and channel-level copy in `channel/`.
 
 Use the [cursor-zoom skill](.agents/skills/cursor-zoom/SKILL.md) for close-ups guided by the mouse pointer in existing recordings.
 

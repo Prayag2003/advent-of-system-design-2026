@@ -29,7 +29,7 @@ Cross-link the three files with relative paths. Keep one root README row per day
 | NN | Topic: short description | [Design notes](NN_topic/01_README.md) | [Interview questions](NN_topic/02_INTERVIEW_QA.md) | [Core answers](NN_topic/03_solution.md) |
 ~~~
 
-Link any requested slides, roadmaps, or media from the day's design notes. Use the [episode playbook](EPISODE_PLAYBOOK.md) for that work.
+Link any requested slides, roadmaps, or media from the day's design notes. Use the [episode playbook](../.claude/EPISODE_PLAYBOOK.md) for that work.
 
 ## Review before handing back
 

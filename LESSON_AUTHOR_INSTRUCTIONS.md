@@ -22,7 +22,7 @@ Begin **Back of the envelope** with **Given:** and list the inputs and units. Us
 
 - Cross-link the three write-ups. Check that the diagrams, request paths, examples, units, and conclusions agree.
 - Add or update the day row in the root README with **Design notes**, **Interview questions**, and **Core answers**, in that order.
-- Return links to the three write-ups. For explicitly requested episode assets, follow the typography and publishing-copy conventions in the [episode playbook](docs/EPISODE_PLAYBOOK.md). Keep publishing-copy files in the episode's `media/` directory, but do not add YouTube-description links to lesson READMEs.
+- Return links to the three write-ups. For explicitly requested episode assets, follow the typography and publishing-copy conventions in the [episode playbook](.claude/EPISODE_PLAYBOOK.md). Keep publishing-copy files in the episode's `media/` directory, but do not add YouTube-description links to lesson READMEs.
 
 ## Publishing-copy quality check
 
