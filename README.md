@@ -19,6 +19,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 11 | Snowflake IDs: local generation, bit allocation, and clock rollback | [Design notes](11_snowflake_ids/01_README.md) | [Interview questions](11_snowflake_ids/02_INTERVIEW_QA.md) | [Core answers](11_snowflake_ids/03_solution.md) |
 | 12 | Video streaming: encoding, CDN delivery, adaptive bitrate, and resume playback | [Design notes](12_video_streaming/01_README.md) | [Interview questions](12_video_streaming/02_INTERVIEW_QA.md) | [Core answers](12_video_streaming/03_solution.md) |
 | 13 | Ride sharing: geohash, H3, live driver locations, and atomic dispatch | [Design notes](13_ride_sharing/01_README.md) | [Interview questions](13_ride_sharing/02_INTERVIEW_QA.md) | [Core answers](13_ride_sharing/03_solution.md) |
+| 14 | Web crawler: frontier scheduling, robots.txt, and deduplication | [Design notes](14_web_crawler/01_README.md) | [Interview questions](14_web_crawler/02_INTERVIEW_QA.md) | [Core answers](14_web_crawler/03_solution.md) |
 
 
 ### Repository guide
@@ -28,7 +29,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | [Day write-up guide](docs/DAY_WRITEUP_GUIDE.md) | Reusable structure, diagram conventions, and checklist for adding future days |
 | [Project instructions](AGENTS.md) | Canonical repository location and organization rules for future work |
 | [Daily authoring instructions](LESSON_AUTHOR_INSTRUCTIONS.md) | Paste-ready brief for the three daily write-ups |
-| [Episode playbook](docs/EPISODE_PLAYBOOK.md) | Roadmaps, slides, recordings, and publishing assets when requested |
+| [Episode playbook](.claude/EPISODE_PLAYBOOK.md) | Roadmaps, slides, recordings, and publishing assets when requested |
 
 ## How to use these notes
 

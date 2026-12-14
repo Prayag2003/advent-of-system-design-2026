@@ -85,6 +85,16 @@ Location freshness and dispatch eligibility are separate. A new ping updates the
 
 Start with the longitude and latitude ranges for Earth. Repeatedly bisect longitude, then latitude, and record which half contains the point. Encode each five bits as one base-32 character. A shorter prefix identifies a larger rectangle. Appending one character chooses one of its 32 subcells in angular coordinates. Six characters yield 15 bits per axis and cells roughly 1.2 km east–west by 0.6 km north–south at the equator. East–west distances shrink at higher latitudes. [CTA geohash specification](https://cdn.cta.tech/cta/media/media/resources/standards/cta-5009-a-final.pdf#page=16)
 
+Approximate geohash cell sizes at the equator:
+
+| Characters | Width × height |
+| --- | --- |
+| 3 | 156 × 156 km |
+| 4 | 39.1 × 19.5 km |
+| 5 | 4.89 × 4.89 km |
+| 6 | 1.22 × 0.61 km |
+| 7 | 153 × 153 m |
+
 For example, central San Francisco at approximately 37.7749° N, 122.4194° W maps to `9q8yyk` at six characters. Its five-character parent is `9q8yy`. Two nearby points can have very different strings if they sit on opposite sides of a boundary.
 
 ### Find a driver near a boundary
@@ -102,6 +112,10 @@ For example, central San Francisco at approximately 37.7749° N, 122.4194° W ma
 | Quadtree | A busy rectangle subdivides into four smaller ones | A radius search walks intersecting leaves, which can have different sizes. |
 
 Uber’s H3 article describes a hierarchical global grid for organizing marketplace data. A typical hex neighborhood goes from one cell to seven in one grid step, then to 19 in two steps on a regular hex patch. H3 also contains pentagons, so use library traversal. Grid distance counts cell steps. Pickup distance and ETA still come from coordinates and routing. A resolution change alters spatial granularity and is separate from searching another ring at the same resolution. [Uber Engineering on H3](https://www.uber.com/us/en/blog/h3/) · [H3 grid traversal](https://h3geo.org/docs/api/traversal/) · [H3 cell geometry](https://h3geo.org/docs/core-library/overview/)
+
+**Why hexagons?** In a regular planar hex grid, the six edge neighbors sit at equal center-to-center distances. A square grid has a shorter distance to edge neighbors and a longer one to diagonal neighbors. That regular hex neighborhood makes ring expansion a useful first approximation for a pickup radius. Apply actual distance and routing afterward. [Uber Engineering’s comparison of triangles, squares, and hexagons](https://www.uber.com/us/en/blog/h3/)
+
+**Why mention a quadtree?** It is an alternative spatial index covered by Q4. Choose it when local density should determine cell size. An H3-based design instead indexes locations at a chosen resolution and expands through H3 cells. It needs no quadtree for that lookup.
 
 ### Reference images from Uber Engineering
 
