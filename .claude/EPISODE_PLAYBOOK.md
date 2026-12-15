@@ -24,6 +24,8 @@ Use this playbook when the user requests a roadmap, slides, a recording edit, co
 
 ### Motion direction and interaction
 
+- **Choose a visual idea for each episode.** Use the playbook and prior decks as references for quality and behavior. Start with an object or action from the lesson, such as the checkout receipt in Day 15, and use that visual idea to shape the cover, diagrams, and motion.
+- **Storyboard the motion first.** Lead with a viewer-visible event. Carry one meaningful object through the change, let the consequence land, and use transitions to connect related states. A vertical cut should recompose the scene and labels for phone framing and make sense with the sound off. Day 15 tracks a payment key through a lost reply and shows where the resulting charge was recorded.
 - **Stage one idea per beat.** Hold stable context in the background and use contrast, scale, or a small reveal to bring the current object forward. Group related operations into short sequences the viewer can follow. Use a recognizable symbol and a label for each role, with consistent color, spacing, and stroke weight.
 - **Animate pose to pose.** Set the start, wind-up, action, contact, and settle poses before filling in the motion. Use slow-in and slow-out easing and curved paths for moving objects. Keep arrows and lifelines anchored to the correct actors so the motion preserves the diagram's meaning.
 - **Give actions weight.** Stretch a fast-moving object along its path, squash it briefly on arrival, and let it settle with a small overshoot. Use a brief secondary action such as a lock click, packet trail, or ripple to clarify the outcome. Exaggerate the one state change that needs emphasis.

@@ -20,6 +20,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 12 | Video streaming: encoding, CDN delivery, adaptive bitrate, and resume playback | [Design notes](12_video_streaming/01_README.md) | [Interview questions](12_video_streaming/02_INTERVIEW_QA.md) | [Core answers](12_video_streaming/03_solution.md) |
 | 13 | Ride sharing: geohash, H3, live driver locations, and atomic dispatch | [Design notes](13_ride_sharing/01_README.md) | [Interview questions](13_ride_sharing/02_INTERVIEW_QA.md) | [Core answers](13_ride_sharing/03_solution.md) |
 | 14 | Web crawler: frontier scheduling, robots.txt, and deduplication | [Design notes](14_web_crawler/01_README.md) | [Interview questions](14_web_crawler/02_INTERVIEW_QA.md) | [Core answers](14_web_crawler/03_solution.md) |
+| 15 | Payment service: idempotency, double-entry ledger, and reconciliation | [Design notes](15_payments/01_README.md) | [Interview questions](15_payments/02_INTERVIEW_QA.md) | [Core answers](15_payments/03_solution.md) |
 
 
 ### Repository guide
