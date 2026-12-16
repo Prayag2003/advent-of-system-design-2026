@@ -1,7 +1,6 @@
 # Day 15 · Payment Service
 
-[Interview questions](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md) · [Slide deck](dist/payment-service/index.html) · [Animation exports](media/README.md)
-
+[Interview questions](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md)
 ## Problem
 
 A customer taps Pay on a $100 marketplace order. The card provider captures the payment, but the mobile connection drops the reply. The customer taps again. The service must return the original result and credit the seller $90 and the marketplace $10 exactly once. Finance must be able to trace the payment from capture to the provider’s settlement report and explain any difference.
