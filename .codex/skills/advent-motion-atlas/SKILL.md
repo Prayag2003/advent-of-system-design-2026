@@ -5,7 +5,7 @@ description: Build or revise interactive lesson maps and short animated system d
 
 # Advent Motion Atlas
 
-Read the current episode's design notes before drawing its system. Use the [write-up guide](../../../docs/DAY_WRITEUP_GUIDE.md) and the Day 3 [atlas](../../../03_caching/roadmap/README.md) as references. Keep the existing interactive lesson available when building a separate map or alternative presentation.
+Read the current episode's design notes before drawing its system. Use the [write-up guide](../../instructions/DAY_WRITEUP_GUIDE.md) and the Day 3 [atlas](../../../03_caching/roadmap/README.md) as references. Keep the existing interactive lesson available when building a separate map or alternative presentation.
 
 ## Write each checkpoint
 

@@ -1,11 +1,11 @@
 # Advent episode playbook
 
-Use this playbook when the user requests a roadmap, slides, a recording edit, cover artwork, or publishing copy. Daily lessons follow the three-file [day write-up guide](../docs/DAY_WRITEUP_GUIDE.md).
+Use this playbook when the user requests a roadmap, slides, a recording edit, cover artwork, or publishing copy. Daily lessons follow the three-file [day write-up guide](DAY_WRITEUP_GUIDE.md).
 
 ## Roadmaps and slides
 
 - Number every slide title and roadmap checkpoint title in display order. Start with **1. Design Doc**, **2. Functional Requirements**, **3. Non-functional Requirements**, and **4. Back of the envelope**. Follow with high-level design and the remaining topics. Include supported figures in the non-functional requirements and label illustrative targets.
-- Read the day's design notes and follow the same scenario, sizes, and request order. For a roadmap, use the [Advent Motion Atlas skill](../.agents/skills/advent-motion-atlas/SKILL.md). Use Day 8's light palette and illustrated Design Doc as a reference. Open with a static illustration of the scenario and the main system path. For requested browser slides, use the browser-native walkthrough pattern in [Day 4 browser walkthrough](../04_pastebin/slides/index.html) when available.
+- Read the day's design notes and follow the same scenario, sizes, and request order. For a roadmap, use the [Advent Motion Atlas skill](../../.agents/skills/advent-motion-atlas/SKILL.md). Use Day 8's light palette and illustrated Design Doc as a reference. Open with a static illustration of the scenario and the main system path. For requested browser slides, use the browser-native walkthrough pattern in [Day 4 browser walkthrough](../../04_pastebin/slides/index.html) when available.
 - Give each episode a distinct setting and a coordinated palette across the deck and clips. Prefer a light base with readable labels unless the episode calls for a different treatment. Avoid green-led palettes. Carry the same semantic colors and symbols through a sequence so viewers can recognize a request, a store, or an error at a glance. Reinforce status colors with shapes or labels. Let the route follow the scene's edges when that fits the setting. Treat scene artwork as an illustration and keep the actual system behavior explicit in the lesson.
 - Keep drag, scroll and pinch zoom, keyboard navigation, a checkpoint list, and watched progress. Use **0** to fit and **+** and **−** to zoom when the map is focused. Keep the lower-left corner clear. Document the controls in the roadmap README.
 - Use a video-first layout. Give the media at least 60% of the desktop split and size the stage against the space available after the header and playback controls. Keep the notes wide enough to read. On phones, stack media above the notes and allow the page to scroll. Give each checkpoint a short setup and usually three labeled steps.
@@ -54,7 +54,7 @@ Review publicly playable references for pacing, staging, easing, and depth. Appl
 
 ## Narrated recordings
 
-1. Use the repo-scoped `.agents/skills/hyperframes-reel/SKILL.md`. Inspect the original recording for dimensions, frame rate, audio, and transitions. Export directly from the original and preserve its frame rate, sound, and timing unless the brief calls for a change.
+1. Use the repo-scoped `.codex/skills/hyperframes-reel/SKILL.md`. Inspect the original recording for dimensions, frame rate, audio, and transitions. Export directly from the original and preserve its frame rate, sound, and timing unless the brief calls for a change.
 2. Crop browser chrome and unused margins. In Instagram walkthroughs, place the lesson above the presenter. For standard YouTube videos, keep landscape framing. Reuse the original footage path where practical.
 3. Check duration, dimensions, frame rate, audio sync, readability, and transitions. If you copied the original audio stream, a stream hash can verify the payload.
 

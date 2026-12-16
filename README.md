@@ -27,10 +27,10 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 
 | File | Purpose |
 | --- | --- |
-| [Day write-up guide](docs/DAY_WRITEUP_GUIDE.md) | Reusable structure, diagram conventions, and checklist for adding future days |
+| [Day write-up guide](.codex/instructions/DAY_WRITEUP_GUIDE.md) | Reusable structure, diagram conventions, and checklist for adding future days |
 | [Project instructions](AGENTS.md) | Canonical repository location and organization rules for future work |
-| [Daily authoring instructions](LESSON_AUTHOR_INSTRUCTIONS.md) | Paste-ready brief for the three daily write-ups |
-| [Episode playbook](.claude/EPISODE_PLAYBOOK.md) | Roadmaps, slides, recordings, and publishing assets when requested |
+| [Daily authoring instructions](.codex/instructions/LESSON_AUTHOR_INSTRUCTIONS.md) | Paste-ready brief for the three daily write-ups |
+| [Episode playbook](.codex/instructions/EPISODE_PLAYBOOK.md) | Roadmaps, slides, recordings, and publishing assets when requested |
 
 ## How to use these notes
 
@@ -38,4 +38,4 @@ Start with each day's design notes for the problem, requirements, estimates, HLD
 
 ## Adding a day
 
-Follow the [daily authoring instructions](LESSON_AUTHOR_INSTRUCTIONS.md) to create the three write-ups. Add one row linking to the design notes, interview questions, and core answers. Link any requested episode assets from the day's design notes.
+Follow the [daily authoring instructions](.codex/instructions/LESSON_AUTHOR_INSTRUCTIONS.md) to create the three write-ups. Add one row linking to the design notes, interview questions, and core answers. Link any requested episode assets from the day's design notes.

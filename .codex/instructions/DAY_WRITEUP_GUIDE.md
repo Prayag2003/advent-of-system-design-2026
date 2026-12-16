@@ -1,6 +1,6 @@
 # Day write-up guide
 
-Each day has three Markdown files in `NN_topic/`. The [daily authoring instructions](../LESSON_AUTHOR_INSTRUCTIONS.md) give the repeatable workflow.
+Each day has three Markdown files in `NN_topic/`. The [daily authoring instructions](LESSON_AUTHOR_INSTRUCTIONS.md) give the repeatable workflow.
 
 ## 01_README.md · Design notes
 
@@ -26,10 +26,10 @@ Map each answer to the corresponding original question, using the supplied order
 Cross-link the three files with relative paths. Keep one root README row per day, with the three links in this order.
 
 ~~~markdown
-| NN | Topic: short description | [Design notes](NN_topic/01_README.md) | [Interview questions](NN_topic/02_INTERVIEW_QA.md) | [Core answers](NN_topic/03_solution.md) |
+| NN | Topic: short description | [Design notes](../../docs/NN_topic/01_README.md) | [Interview questions](../../docs/NN_topic/02_INTERVIEW_QA.md) | [Core answers](../../docs/NN_topic/03_solution.md) |
 ~~~
 
-Link any requested slides, roadmaps, or media from the day's design notes. Use the [episode playbook](../.claude/EPISODE_PLAYBOOK.md) for that work.
+Link any requested slides, roadmaps, or media from the day's design notes. Use the [episode playbook](EPISODE_PLAYBOOK.md) for that work.
 
 ## Review before handing back
 
