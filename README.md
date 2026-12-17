@@ -22,7 +22,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 14 | Web crawler: frontier scheduling, robots.txt, and deduplication | [Design notes](14_web_crawler/01_README.md) | [Interview questions](14_web_crawler/02_INTERVIEW_QA.md) | [Core answers](14_web_crawler/03_solution.md) |
 | 15 | Payment service: idempotency, double-entry ledger, and reconciliation | [Design notes](15_payments/01_README.md) | [Interview questions](15_payments/02_INTERVIEW_QA.md) | [Core answers](15_payments/03_solution.md) |
 | 16 | Metrics pipeline: durable ingestion, cardinality, and time-series rollups | [Design notes](16_metrics_pipeline/01_README.md) | [Interview questions](16_metrics_pipeline/02_INTERVIEW_QA.md) | [Core answers](16_metrics_pipeline/03_solution.md) |
-
+| 17 | Database sharding · routing, consistent hashing, and live migration | [Design notes](17_database_sharding/01_README.md) | [Interview questions](17_database_sharding/02_INTERVIEW_QA.md) | [Core answers](17_database_sharding/03_solution.md) |
 
 ### Repository guide
 

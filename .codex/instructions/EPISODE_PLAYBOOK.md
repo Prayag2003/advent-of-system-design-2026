@@ -76,6 +76,7 @@ Review publicly playable references for pacing, staging, easing, and depth. Appl
 - **YouTube title.** When requested, save a copy-ready title in the episode’s `media/YouTube-title.txt`. Lead with the video’s main question or topic and include the day number.
 - **Instagram.** Lead with the viewer's problem or a concrete question. Name the day and topic, describe the demo briefly, and close with a question for the comments. Use “link in bio” when the destination is available there.
 - Use direct links for the creator's approved profiles, such as LinkedIn, Instagram, GitHub, and Chess.com, when supplied or recorded in `channel/`. Include the Day's design notes when the public URL is verified. Use plain URLs in the ready-to-paste files.
+- Include relevant lesson sources and motion credits in requested YouTube descriptions and Instagram captions. Use direct links in YouTube copy and readable source titles or creator credits with links as appropriate in Instagram copy. For Day 17, pull the technical references from the day's design notes and credit the setupashwin reel recorded in [Motion references](MOTION_REFERENCES.md).
 - Match the episode's terms, examples, and numbers. Save the requested descriptions as `YouTube-description.txt` and `Instagram-caption.txt` under the episode's `media/` folder. Keep reusable channel copy in `channel/`; do not add YouTube-description links to lesson READMEs.
 
 ### YouTube chapters
