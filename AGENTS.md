@@ -20,6 +20,15 @@ Use the [cursor-zoom skill](.codex/skills/cursor-zoom/SKILL.md) for close-ups gu
 
 Autoplay the active video when any slide or checkpoint opens, including direct links and next or previous navigation. Verify muted, inline autoplay and the play, pause, and replay controls in the packaged build.
 
+### Defaults for slides and recording scripts
+
+- Start slides and narration with the design problem, functional requirements, non-functional requirements, and back-of-the-envelope calculations before the architecture. Target 4–5 minutes for daily recording scripts unless the brief gives a different duration. Write quantities as numerals with separators and units, such as **86,400 seconds** and **50 KB**. Estimate runtime using the spoken expansion of the numerals.
+- Write recording scripts as connected speech for a first-time viewer. Include the topic transitions in the spoken text, such as “Let’s jump into the functional requirements” and “Now let’s discuss the non-functional requirements.” Introduce technical terms through the example, and put editing directions outside the lines the presenter reads.
+- Use topic titles and explanatory notes in the right-hand slide pane. Keep prompt numbers and choice letters such as Q1 and Q2 in the worked answers. Use Previous, Next, and keyboard navigation for slide decks. Reserve checkpoint lists for roadmaps.
+- Show concrete payload fields and example values both in the script and in the animation. Keep inputs visible as the system changes them, then show the resulting state. Give the day's central algorithm enough space to explain how it works, what happens in a conflict or retry, and why the result is correct. Fold repeated recap material into the narration.
+- Use a distinct theme and study the repo's [motion references](.codex/instructions/MOTION_REFERENCES.md) when shaping lesson clips. Animate the state change that the narration describes. Use camera movement, depth, or effects where they help viewers follow it.
+- In fullscreen, use the full viewport and dock the controls against the bottom edge. Give the visual all the space available after the header and controls. Keep the complete clip visible at its original aspect ratio. Check the rendered picture and controls on a laptop, in fullscreen, and at phone width.
+
 ## Instruction index
 
 See [the instruction index](.codex/README.md) for the guides, motion references, and skills.
