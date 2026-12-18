@@ -5,6 +5,10 @@ description: Edit narrated screen recordings and Advent of System Design episode
 
 # HyperFrames Reel
 
+## Talking-head footage with animated slides
+
+Use the [narrated video workflow](README.md#talking-head-recording-with-separate-animated-slides) when the presenter reads to camera and the slide clips are separate. Follow its transcript, cue review, and render commands. Reuse the same timing plan for landscape and portrait versions of the same performance.
+
 ## Choose the platform
 
 - **Instagram Reels:** Use the vertical 1080 × 1920 HyperFrames workflow below. Compose cover artwork separately for a portrait frame and keep the title and presenter clear in the profile preview crop.

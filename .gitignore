@@ -22,6 +22,7 @@ channel/
 scripts/
 !/.codex/skills/hyperframes-reel/scripts/
 !/.codex/skills/hyperframes-reel/scripts/episode.py
+!/.codex/skills/hyperframes-reel/scripts/narrated.py
 !/.codex/skills/hyperframes-reel/assets/reel.css
 docs/
 !/docs/
