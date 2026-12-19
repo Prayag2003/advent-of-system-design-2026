@@ -24,6 +24,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 16 | Metrics pipeline: durable ingestion, cardinality, and time-series rollups | [Design notes](16_metrics_pipeline/01_README.md) | [Interview questions](16_metrics_pipeline/02_INTERVIEW_QA.md) | [Core answers](16_metrics_pipeline/03_solution.md) |
 | 17 | Database sharding · routing, consistent hashing, and live migration | [Design notes](17_database_sharding/01_README.md) | [Interview questions](17_database_sharding/02_INTERVIEW_QA.md) | [Core answers](17_database_sharding/03_solution.md) |
 | 18 | Collaborative docs · operational transformation, offline merge, and presence | [Design notes](18_collaborative_docs/01_README.md) | [Interview questions](18_collaborative_docs/02_INTERVIEW_QA.md) | [Core answers](18_collaborative_docs/03_solution.md) |
+| 19 | Redis leaderboards · rank, neighbours, time-based ties, and seasons | [Design notes](19_leaderboards/01_README.md) | [Interview questions](19_leaderboards/02_INTERVIEW_QA.md) | [Core answers](19_leaderboards/03_solution.md) |
 
 ### Repository guide
 

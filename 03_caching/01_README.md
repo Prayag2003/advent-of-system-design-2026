@@ -161,7 +161,75 @@ For prices, use database-first cache-aside or a write-through path whose acknowl
 
 Choose from observed access patterns. Monitor eviction rate and hit rate together; high churn may mean the cache is undersized or admission/TTL settings are poor.
 
-## 9. Freshness, reliability, and operations
+## 9. Redis commands for cache operations
+
+Redis stores the key as a string, hash, set, sorted set, or another data type. The examples below use Redis-style syntax and avoid assuming that Redis is the source of truth.
+
+| Command | Example | What it does | Cache use |
+| --- | --- | --- | --- |
+| `PING` | `PING` | Checks that Redis responds. | Use health checks, but combine with end-to-end latency and memory/replication checks. |
+| `GET` | `GET product:42` | Reads a string value by key. A missing key returns nil. | Read a serialized public product record. |
+| `SET` | `SET product:42 '{"price":89}' EX 300` | Sets a string and, with `EX`, expires it in 300 seconds. | Fill a cache entry after a database read. |
+| `SET NX` | `SET product:42 '{"price":89}' EX 300 NX` | Sets the key only if it does not exist. | Reduce duplicate fills, but do not use it as an atomic database lease or distributed lock. |
+| `MGET` | `MGET product:42 product:43` | Reads several string keys in one round trip. | Batch public product reads on one Redis node/slot. |
+| `DEL` | `DEL product:42` | Deletes one or more keys immediately. | Invalidate a product after a committed price update. |
+| `UNLINK` | `UNLINK product:42` | Queues a key for background memory reclamation. | Prefer for deleting very large values or large structures without blocking Redis. |
+| `EXISTS` | `EXISTS product:42` | Returns whether a key exists. | Diagnose lifecycle or test a cache entry. |
+| `TTL` / `PTTL` | `TTL product:42` / `PTTL product:42` | Returns remaining expiry in seconds or milliseconds; `-1` means no expiry. | Verify or tune freshness and expiry policies. |
+| `EXPIRE` | `EXPIRE product:42 300` | Applies or changes a TTL on an existing key. | Refresh expiry after a cache operation. |
+| `PERSIST` | `PERSIST product:42` | Removes a key's expiration. | Almost never for cached product data unless a deliberate long-lived policy requires it. |
+| `INCR` / `INCRBY` | `INCR cache-build:42` / `INCRBY db-misses 1` | Atomically increments an integer value. | Count metrics or a coalescing generation; use separate TTL-bearing metric keys when appropriate. |
+
+Hashes are a good fit when one logical record has independent fields:
+
+~~~redis
+HSET product:42 price 89 currency USD title "Sale keyboard"
+HGET product:42 price
+HMGET product:42 price currency
+HGETALL product:42
+HDEL product:42 price
+~~~
+
+- `HSET` sets one or more hash fields.
+- `HGET` reads one field; `HMGET` reads several fields; `HGETALL` reads every field.
+- `HDEL` removes fields. `DEL product:42` removes the entire hash key.
+- A hash can avoid rewriting unrelated fields, but the app still needs a serialization and invalidation policy.
+
+Redis sets and sorted sets support other cache-adjacent workloads:
+
+| Command | Example | Meaning |
+| --- | --- | --- |
+| `SADD` / `SREM` | `SADD hot-products 42` / `SREM hot-products 42` | Atomically add or remove a set member. |
+| `SISMEMBER` | `SISMEMBER hot-products 42` | Test whether a member exists. |
+| `SMEMBERS` | `SMEMBERS hot-products` | Return a set's members; can be large, so avoid it in latency-sensitive hot paths. |
+| `ZADD` | `ZADD hot-products-score 1000 42` | Add or update a member and numeric score in a sorted set. |
+| `ZINCRBY` | `ZINCRBY hot-products-score 1 42` | Atomically increment a member's score. |
+| `ZRANK` / `ZREVRANK` | `ZRANK hot-products-score 42` / `ZREVRANK hot-products-score 42` | Read zero-based rank from lowest or highest score. |
+| `ZRANGE` / `ZREVRANGE` | `ZRANGE hot-products-score 0 99 WITHSCORES` / `ZREVRANGE hot-products-score 0 99 WITHSCORES` | Read members by rank; modern Redis also supports the `ZRANGE ... REV` form. |
+
+Use `SCAN` instead of `KEYS` for operational discovery. `SCAN` walks keys in pages and may repeat or omit entries during concurrent writes, so production code must handle partial, incremental results:
+
+~~~redis
+SCAN 0 MATCH product:* COUNT 100
+~~~
+
+For invalidation or release correctness, Redis can run a small Lua script that reads and writes in one atomic server-side step:
+
+~~~redis
+EVAL "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end" 1 product:42 price-version-8
+~~~
+
+The script deletes `product:42` only if its current value matches the supplied version token. An application-level `GET` followed by `DEL` is racy because another writer may replace the key between the two calls.
+
+Keep these operational boundaries in mind:
+
+- `GET` then `SET` does not make an atomic read-modify-write operation. Use a Lua script or a Redis transaction when an atomic comparison/update is required.
+- `SET NX` is useful for one-time cache population, but it is not a durable lock by itself. Redis locking, lease expiry, replica failover, and database authority need separate design.
+- `DEL` of a personalized key can remove private cart or account state only if that Redis key is disposable. Never let cache invalidation stand in for durable cart deletion or database authorization.
+- Redis eviction can remove an entry without warning; every cache miss must remain safe by falling back to authoritative storage.
+- Avoid `KEYS`, `HGETALL`, or `SMEMBERS` on large production keys in the request path. Prefer bounded ranges or `SCAN`/cursor pagination.
+
+## 10. Freshness, reliability, and operations
 
 - **TTL:** bounds how long a cached value can remain without refresh. It cannot guarantee that a price changes everywhere immediately.
 - **Invalidation:** delete the old key after a write; use a durable event, versioned key, or validation when a lost invalidation is unacceptable.
@@ -171,7 +239,7 @@ Choose from observed access patterns. Monitor eviction rate and hit rate togethe
 - **Cache outage/cold start:** database remains correct but receives more traffic. Warm critical sale keys gradually and enforce database concurrency limits or load shedding.
 - **Observe:** hit/miss QPS, database miss QPS, p50/p95/p99 latency, evictions/churn, memory/headroom, hot keys, invalidation lag/failures, stampede/coalescing counts, and cache errors.
 
-## 10. Open questions and assumptions
+## 11. Open questions and assumptions
 
 - What freshness SLA applies to prices: immediate, bounded seconds, or eventual within a stated TTL?
 - Can product descriptions and prices share a TTL, or do they need separate cache keys/policies?
