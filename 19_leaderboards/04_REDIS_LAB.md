@@ -2,7 +2,7 @@
 
 [Animated course and command practice](dist/leaderboards/index.html) · [Design notes](01_README.md)
 
-Work through one 15-player leaderboard. Load it, predict a few replies, and then make a match result change Ana’s position. The last slide has an in-browser simulator. To run the commands below, open `redis-cli` against a Redis **6.2+** instance you use for practice. Use an unused `arena:s12:global` key so the initial counts match the exercise.
+Work through one 15-player leaderboard. Load it, predict a few replies, and then make a match result change Ana’s position. To run the commands below, open `redis-cli` against a Redis **6.2+** instance you use for practice. Use an unused `arena:s12:global` key so the initial counts match the exercise.
 
 | Step | What you will use |
 | --- | --- |
