@@ -80,22 +80,17 @@ Each set uses a stable player ID as the member. The score is a single sortable n
 
 ## 4. How Redis finds a rank
 
-On a plain SQL table with a B-tree index on `score`, the query below can seek to the start of the qualifying range. It still has to count qualifying entries. A player halfway down a **50,000,000**-player board with roughly distinct scores makes it visit about **25,000,000** entries.
+Small sorted sets may use a compact encoding. A large Redis sorted set uses a dictionary for member lookup and a **skip list** for order. Level 0 contains every member in score order. Higher levels contain progressively fewer members, giving the search longer shortcuts. Each link records a **span**, the number of base-level positions crossed, including the position it lands on.
 
-```sql
-SELECT COUNT(*) FROM scores WHERE score > :player_score;
-```
+For the ascending search on slide 9, the example scores are **10, 20, 30, 40, 50, 60, 70, 80**. Assume a unique score for each player in this example.
 
-Counting only strictly higher scores makes tied players share the same implied rank. The production ranking in this lesson has an explicit tie order.
+| Step | Level | Move | Running span total |
+| --- | ---: | --- | ---: |
+| Start at the head | 2 | Jump to 30, crossing 3 positions. The next link lands at 80 and would overshoot 60. | 3 |
+| Drop one level | 1 | Jump from 30 to 50, crossing 2 positions. The next link still lands at 80. | 5 |
+| Drop to the base | 0 | Step from 50 to 60, crossing 1 position. | 6 |
 
-A large Redis sorted set uses a dictionary for member lookup and a skip list for order. The skip-list links carry **spans**, counts of how many positions the links cross. A rank walk can add those spans instead of visiting each intervening member. In the simplified drawing below, **4 + 2 = 6** positions precede the target, so the public rank is **#7**. Small sorted sets may use a compact encoding internally.
-
-```mermaid
-flowchart LR
-    S[Start] -->|span 4| E[Four crossed]
-    E -->|span 2| F[Six crossed]
-    F -->|next member| A[Target at rank 7]
-```
+The span total counts the target, so **ZRANK = 6 − 1 = 5**. To calculate the highest-first index with **8** players, use **8 − 1 − 5 = 2**, equivalent to **ZREVRANK**. The game displays **#3**. When equal scores exist, Redis applies its member ordering to determine the exact position.
 
 Expected sorted-set rank lookup is **O(log N)**. `log₂(50,000,000) ≈ 26` illustrates the scale of logarithmic growth. Real traversals depend on the shape of Redis's skip list. [Redis sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/), [ZREVRANK](https://redis.io/docs/latest/commands/zrevrank/).
 
