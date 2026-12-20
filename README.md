@@ -25,6 +25,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 17 | Database sharding · routing, consistent hashing, and live migration | [Design notes](17_database_sharding/01_README.md) | [Interview questions](17_database_sharding/02_INTERVIEW_QA.md) | [Core answers](17_database_sharding/03_solution.md) |
 | 18 | Collaborative docs · operational transformation, offline merge, and presence | [Design notes](18_collaborative_docs/01_README.md) | [Interview questions](18_collaborative_docs/02_INTERVIEW_QA.md) | [Core answers](18_collaborative_docs/03_solution.md) |
 | 19 | Redis leaderboards · rank, neighbours, time-based ties, and seasons | [Design notes](19_leaderboards/01_README.md) | [Interview questions](19_leaderboards/02_INTERVIEW_QA.md) | [Core answers](19_leaderboards/03_solution.md) |
+| 20 | Multi-region failover · warm standby, DNS cache, and safe writer promotion | [Design notes](20_multi_region_failover/01_README.md) | [Interview questions](20_multi_region_failover/02_INTERVIEW_QA.md) | [Core answers](20_multi_region_failover/03_solution.md) |
 
 ### Repository guide
 
