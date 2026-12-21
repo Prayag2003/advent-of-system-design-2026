@@ -26,6 +26,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 18 | Collaborative docs · operational transformation, offline merge, and presence | [Design notes](18_collaborative_docs/01_README.md) | [Interview questions](18_collaborative_docs/02_INTERVIEW_QA.md) | [Core answers](18_collaborative_docs/03_solution.md) |
 | 19 | Redis leaderboards · rank, neighbours, time-based ties, and seasons | [Design notes](19_leaderboards/01_README.md) | [Interview questions](19_leaderboards/02_INTERVIEW_QA.md) | [Core answers](19_leaderboards/03_solution.md) |
 | 20 | Multi-region failover · warm standby, DNS cache, and safe writer promotion | [Design notes](20_multi_region_failover/01_README.md) | [Interview questions](20_multi_region_failover/02_INTERVIEW_QA.md) | [Core answers](20_multi_region_failover/03_solution.md) |
+| 21 | Job scheduler · leases, outbox, idempotency, and retries | [Design notes](21_job_scheduler/01_README.md) | [Interview questions](21_job_scheduler/02_INTERVIEW_QA.md) | [Core answers](21_job_scheduler/03_solution.md) |
 
 ### Repository guide
 

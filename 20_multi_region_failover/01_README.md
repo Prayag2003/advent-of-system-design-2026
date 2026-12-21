@@ -74,6 +74,10 @@ flowchart LR
 
 DNS returns the selected endpoint. Application traffic travels directly to that endpoint. The failover controller checks health from outside the affected region, coordinates writer ownership, and publishes a ready destination. A warm standby includes app capacity, certificates, keys, secrets, quotas, dependencies, queues, and a running replica. Keep independent point-in-time backups as protection against replicated corruption. [AWS disaster recovery options](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html).
 
+### Optional CDC for downstream services
+
+Change data capture (CDC) sends committed row changes to other services. In the checkout example, Debezium reads the PostgreSQL write-ahead log, publishes the insert for order 105 to Kafka, and fulfillment upserts that order. After promotion, verify replication slot continuity and connector offsets before resuming. Native database replication maintains the standby used for recovery. [Debezium PostgreSQL connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html).
+
 ## 4. API and data model
 
 | Interface or record | Example and purpose |

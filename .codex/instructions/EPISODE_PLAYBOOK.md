@@ -79,6 +79,12 @@ Review publicly playable references for pacing, staging, easing, and depth. Appl
 - Include relevant lesson sources and motion credits in requested YouTube descriptions and Instagram captions. Use direct links in YouTube copy and readable source titles or creator credits with links as appropriate in Instagram copy. For Day 17, pull the technical references from the day's design notes and credit the setupashwin reel recorded in [Motion references](MOTION_REFERENCES.md).
 - Match the episode's terms, examples, and numbers. Save the requested descriptions as `YouTube-description.txt` and `Instagram-caption.txt` under the episode's `media/` folder. Keep reusable channel copy in `channel/`; do not add YouTube-description links to lesson READMEs.
 
+### Discovery tags
+
+- Prepare **10–15 distinct hashtags per episode** and put them on the last line of both `media/YouTube-description.txt` and `media/Instagram-caption.txt`. Mix broad audience terms such as `#SystemDesign` and `#BackendEngineering` with terms tied to the demo, such as `#DisasterRecovery`, `#DNSFailover`, and `#Debezium`. Put the five strongest Instagram choices first.
+- Save the full set as one comma-separated line in `media/YouTube-tags.txt` for the YouTube Studio **Tags** field. Put the strongest topic phrase in the title and opening description, where viewers can see it. [YouTube guidance on tags](https://support.google.com/youtube/answer/146402).
+- The Instagram file holds the full draft hashtag set. For a Reel upload, use the first five hashtags to fit Instagram’s caption limit. Use the other strong search phrases naturally in the caption when they describe the episode. [Instagram Creators hashtag guidance](https://www.threads.com/@creators/post/DSalXGPCWM4).
+
 ### YouTube chapters
 
 - Build chapters from the actual final recording or published cut, not from an imagined outline. Inspect the source with `ffprobe` and verify each boundary on the video at the nearest second.
