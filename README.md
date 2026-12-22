@@ -27,6 +27,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 19 | Redis leaderboards · rank, neighbours, time-based ties, and seasons | [Design notes](19_leaderboards/01_README.md) | [Interview questions](19_leaderboards/02_INTERVIEW_QA.md) | [Core answers](19_leaderboards/03_solution.md) |
 | 20 | Multi-region failover · warm standby, DNS cache, and safe writer promotion | [Design notes](20_multi_region_failover/01_README.md) | [Interview questions](20_multi_region_failover/02_INTERVIEW_QA.md) | [Core answers](20_multi_region_failover/03_solution.md) |
 | 21 | Job scheduler · leases, outbox, idempotency, and retries | [Design notes](21_job_scheduler/01_README.md) | [Interview questions](21_job_scheduler/02_INTERVIEW_QA.md) | [Core answers](21_job_scheduler/03_solution.md) |
+| 22 | Dropbox-style file sync · chunking, resumable uploads, and offline conflicts | [Design notes](22_dropbox/01_README.md) | [Interview questions](22_dropbox/02_INTERVIEW_QA.md) | [Core answers](22_dropbox/03_solution.md) |
 
 ### Repository guide
 
