@@ -4,9 +4,9 @@
 
 ## 1. Problem
 
-Your laptop edits `film.mp4`, a 400 MB file. Your phone already has version `v7`. The laptop changes two chunks, then saves `v8`. The phone should fetch only the new bytes. If the phone made a separate edit while offline, sync should preserve both edits.
+Your phone already has a copy of `film.mp4`. You edit the 400 MB video on your laptop, and you want the updated video to show up on your phone. Sending the entire video again would waste time and bandwidth.
 
-A **chunk** is one piece of a file. A **manifest** is the ordered list of chunks needed to rebuild a version. Clients exchange manifests and transfer the chunks they lack.
+Split the video into pieces called **chunks**. In this example, the edit changes two of the 100 chunks. The laptop uploads those two pieces. The phone downloads just 8 MB, reuses the 98 pieces it already has, and puts them back in order. The ordered list is called a **manifest**. If both devices edited the video independently while offline, sync should keep both edits.
 
 ## 2. Requirements
 
@@ -93,6 +93,16 @@ In a transaction, validate the upload’s verified chunk references, compare the
 ## 6. Follow the edit
 
 ### Chunking and deduplication
+
+Suppose a tiny file contains `ABCDEFGHIJKL`, and you insert `X` at the start.
+
+| How the file is split | Pieces in file order | Pieces reused |
+| --- | --- | --- |
+| Before the edit | `ABC`, `DEF`, `GHI`, `JKL` | |
+| After the edit, cut every 3 bytes | `XAB`, `CDE`, `FGH`, `IJK`, `L` | 0 |
+| After the edit, cut where bytes match | `XABC`, `DEF`, `GHI`, `JKL` | 3 |
+
+The last row shows the case where the cut rule matches after `C`, `F`, and `I`. The three matching chunks keep their IDs, so the client only uploads `XABC` if the server already has the original file.
 
 Fixed-size boundaries are simple and suit in-place changes. Inserting bytes near the beginning changes the offsets of the remaining content. A rolling fingerprint over a sliding window lets **content-defined chunking** cut where the bytes meet a boundary rule. After the window passes the insertion, later boundaries can line up with the original content. Use minimum and maximum chunk sizes and a consistent chunker version across devices. [Restic on content-defined chunking](https://restic.readthedocs.io/en/latest/100_references.html)
 
