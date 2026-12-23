@@ -28,6 +28,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 20 | Multi-region failover · warm standby, DNS cache, and safe writer promotion | [Design notes](20_multi_region_failover/01_README.md) | [Interview questions](20_multi_region_failover/02_INTERVIEW_QA.md) | [Core answers](20_multi_region_failover/03_solution.md) |
 | 21 | Job scheduler · leases, outbox, idempotency, and retries | [Design notes](21_job_scheduler/01_README.md) | [Interview questions](21_job_scheduler/02_INTERVIEW_QA.md) | [Core answers](21_job_scheduler/03_solution.md) |
 | 22 | Dropbox-style file sync · chunking, resumable uploads, and offline conflicts | [Design notes](22_dropbox/01_README.md) | [Interview questions](22_dropbox/02_INTERVIEW_QA.md) | [Core answers](22_dropbox/03_solution.md) |
+| 23 | Checkout saga · stock holds, payment retries, and compensating transactions | [Design notes](23_checkout_saga/01_README.md) | [Interview questions](23_checkout_saga/02_INTERVIEW_QA.md) | [Core answers](23_checkout_saga/03_solution.md) |
 
 ### Repository guide
 
