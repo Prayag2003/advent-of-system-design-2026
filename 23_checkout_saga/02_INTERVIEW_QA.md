@@ -53,3 +53,15 @@ Two-phase commit needs every participant to support the protocol and can hold re
 ## 13. If the steps are sequential, what does the saga buy you?
 
 It preserves the result of each step across service boundaries and gives the workflow a recovery path. If the courier rejects delivery, Checkout can refund the correct charge and release the correct console. Those dependencies are per order. While order A waits for its payment result, order B can reserve a different item. Independent steps within one order can overlap when the workflow defines a safe dependency and compensation plan.
+
+## 14. What is the difference between a command and an event?
+
+`ChargeCard` is a request for the Payments service to do work. `PaymentSucceeded` reports a result that has already happened. In the orchestrated checkout, Checkout uses the result to choose its next command. In the choreographed checkout, Inventory subscribes directly to that result and allocates the held unit.
+
+## 15. How does a choreographed checkout undo a failed booking?
+
+Shipping publishes `CourierRejected` once it knows there is no booking. Payments consumes that event, refunds the original charge, and publishes `PaymentRefunded` after the result is confirmed. Inventory then releases the allocation and publishes `StockReleased`. Orders records cancellation. Each subscriber makes its own write durable and recognizes duplicate deliveries.
+
+## 16. Which coordination model would you choose for this order?
+
+Use orchestration if the team needs one place to see status, deadlines, and compensation paths. Keep decision logic with Checkout and domain rules with the service that owns the data. Choreography fits a small group of services with clear event dependencies. Adding several failure cases makes the full flow harder to trace across subscribers.

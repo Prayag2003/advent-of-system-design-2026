@@ -108,6 +108,37 @@ The step order reflects the checkout rules. One order needs a valid reservation 
 
 The dependencies apply **within an order**. While order A waits for payment, another worker can reserve a different item for order B. Both orders can be in progress at once, subject to available stock and provider capacity. Independent work inside a more complex saga can also run concurrently when its business rules allow it. The saga gives the team a way to recover from partial success. Each order still pays the latency of its dependent steps. [Azure Architecture Center on sagas](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
 
+### Orchestration and choreography
+
+A **command** asks a particular service to do something, such as `ChargeCard`. An **event** reports what happened, such as `PaymentSucceeded`. Both carry `order_id=ord_2048`. The command also carries a stable operation ID such as `ord_2048:charge`. The result includes that operation ID and the provider reference `ch_814`, which gives Checkout an exact charge to look up or refund.
+
+#### Orchestration · Checkout decides
+
+1. Checkout saves `ord_2048` and writes `ReserveStock` to its outbox. A relay delivers the command to Inventory.
+2. Inventory commits `hold_42` in its own database and returns `StockReserved`. Checkout saves the result and queues `ChargeCard` in the same transaction.
+3. Payments confirms `ch_814` and returns `PaymentSucceeded`. Checkout asks Inventory to allocate the reserved unit. After that result is saved, Checkout queues `BookCourier`.
+4. If Shipping returns `CourierRejected`, Checkout saves `COMPENSATING` and queues `RefundCharge`. A confirmed refund lets it queue `ReleaseStock`. It saves `CANCELLED` after the release.
+
+The saved workflow gives support one place to inspect progress and makes recovery rules explicit. Checkout owns the decisions, so its state store and workers need to be available. Replicas can take over work by claiming an order or advancing it only from the expected version. Duplicate replies should leave the state and next command unchanged. [AWS on saga orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+
+#### Choreography · Services react to events
+
+Each service commits its own change and records the corresponding event in its local outbox. Subscribers use the order ID to relate events to the right purchase. The broker delivers those events, while each subscriber decides which action its event triggers.
+
+| Event published | Subscriber and action |
+| --- | --- |
+| Orders publishes `OrderPlaced` | Inventory reserves one unit and publishes `StockReserved`. |
+| Inventory publishes `StockReserved` | Payments charges $399 and publishes `PaymentSucceeded`. |
+| Payments publishes `PaymentSucceeded` | Inventory allocates the held unit and publishes `StockAllocated`. |
+| Inventory publishes `StockAllocated` | Shipping books a courier. It publishes `CourierBooked` or a definite `CourierRejected` after checking the result. |
+| Shipping publishes `CourierBooked` | Orders confirms the order and publishes `OrderConfirmed`. The receipt worker subscribes to that event. |
+| Shipping publishes `CourierRejected` | Payments refunds `ch_814` and publishes `PaymentRefunded` when confirmed. |
+| Payments publishes `PaymentRefunded` | Inventory releases `hold_42` and publishes `StockReleased`. Orders can then mark this failed checkout cancelled. |
+
+This version has no workflow controller. The dependency rules live in subscriptions, so a short flow can be simple to add, but a timeout or compensation branch requires investigating several services. Keep correlation IDs across events, deduplicate delivery, and guard local state transitions against stale or out-of-order events. Orders still owns the status shown to the shopper. A broker outage can delay either design. [AWS on saga choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html)
+
+For this lesson’s checkout, orchestration makes refund deadlines, booking checkbacks, and recovery easier to see together. Choreography uses the same business rules and may suit a small flow whose event dependencies stay easy to follow.
+
 ### When every step succeeds
 
 1. At **12:00**, Inventory creates `hold_42` for one unit. The hold expires at **12:10** if it remains unpaid.
@@ -149,7 +180,6 @@ There is no booking to cancel after an explicit rejection. The completed steps a
 
 ### Where the design choices matter
 
-- An orchestrator makes the next step and its undo visible in one place. With **choreography**, services respond to events independently. That can work for short flows, while branchy rollback and diagnosing a stuck order take more coordination.
 - The checkout key identifies the shopper’s request. `ord_2048:charge` and `ord_2048:refund` identify two distinct operations on the same order. Each retry of an operation uses its original key and payload. Retain your own results and references long enough to reconcile beyond a provider’s key retention window.
 - If the provider supports authorizing then capturing, a production flow can authorize first and capture at a later business step. This lesson uses a successful charge followed by a refund because the prompt starts with money already charged.
 - Once the item has been handed to a courier or a receipt has been sent, use a domain action such as a return or correction notice. Keep the audit history and distinguish automated recovery from cases that need support.
