@@ -2,9 +2,9 @@
 
 [Design notes](01_README.md) · [Worked answers](03_solution.md)
 
-## 1. What is a saga in everyday terms?
+## 1. What is a saga, and why does checkout need one?
 
-One checkout is several actions performed by different services. Each action saves its own result. The saga records the sequence and calls a business undo for actions that need to be reversed. Order `ord_2048` can hold a console and charge $399, then refund the charge and release the console when delivery fails.
+One checkout is several actions performed by different services. Each action saves its own result. If the courier rejects the delivery, the hold and the $399 charge still exist. The saga uses the saved results to refund the original charge and release the console. When an operation fits entirely inside one database, that database can roll back all uncommitted writes together.
 
 ## 2. Why does the example refund before releasing stock?
 
