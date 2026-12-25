@@ -30,6 +30,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 22 | Dropbox-style file sync · chunking, resumable uploads, and offline conflicts | [Design notes](22_dropbox/01_README.md) | [Interview questions](22_dropbox/02_INTERVIEW_QA.md) | [Core answers](22_dropbox/03_solution.md) |
 | 23 | Checkout saga · stock holds, payment retries, and compensating transactions | [Design notes](23_checkout_saga/01_README.md) | [Interview questions](23_checkout_saga/02_INTERVIEW_QA.md) | [Core answers](23_checkout_saga/03_solution.md) |
 | 24 | Parcel tracking · late scans, event sourcing, and retry-safe notifications | [Design notes](24_parcel_tracking/01_README.md) | [Interview questions](24_parcel_tracking/02_INTERVIEW_QA.md) | [Core answers](24_parcel_tracking/03_solution.md) |
+| 25 | Famous outages · blast radius, safe rollouts, and recovery | [Design notes](25_famous_outages/01_README.md) | [Interview questions](25_famous_outages/02_INTERVIEW_QA.md) | [Core answers](25_famous_outages/03_solution.md) |
 
 ### Repository guide
 
