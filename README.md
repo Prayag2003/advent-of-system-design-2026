@@ -32,6 +32,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 24 | Parcel tracking · late scans, event sourcing, and retry-safe notifications | [Design notes](24_parcel_tracking/01_README.md) | [Interview questions](24_parcel_tracking/02_INTERVIEW_QA.md) | [Core answers](24_parcel_tracking/03_solution.md) |
 | 25 | Famous outages · blast radius, safe rollouts, and recovery | [Design notes](25_famous_outages/01_README.md) | [Interview questions](25_famous_outages/02_INTERVIEW_QA.md) | [Core answers](25_famous_outages/03_solution.md) |
 | 26 | Hotel booking · the last room, atomic updates, and expiring holds | [Design notes](26_hotel_booking/01_README.md) | [Interview questions](26_hotel_booking/02_INTERVIEW_QA.md) | [Core answers](26_hotel_booking/03_solution.md) |
+| 27 | Live chat · WebSockets, room subscriptions, fan-out, and sampling | [Design notes](27_live_chat/01_README.md) | [Interview questions](27_live_chat/02_INTERVIEW_QA.md) | [Core answers](27_live_chat/03_solution.md) |
 
 ### Repository guide
 
