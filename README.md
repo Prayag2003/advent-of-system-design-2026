@@ -33,6 +33,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 25 | Famous outages · blast radius, safe rollouts, and recovery | [Design notes](25_famous_outages/01_README.md) | [Interview questions](25_famous_outages/02_INTERVIEW_QA.md) | [Core answers](25_famous_outages/03_solution.md) |
 | 26 | Hotel booking · the last room, atomic updates, and expiring holds | [Design notes](26_hotel_booking/01_README.md) | [Interview questions](26_hotel_booking/02_INTERVIEW_QA.md) | [Core answers](26_hotel_booking/03_solution.md) |
 | 27 | Live chat · WebSockets, room subscriptions, fan-out, and sampling | [Design notes](27_live_chat/01_README.md) | [Interview questions](27_live_chat/02_INTERVIEW_QA.md) | [Core answers](27_live_chat/03_solution.md) |
+| 28 | How GPUs run LLMs · attention, prefill, decode, KV cache, and vLLM | [Design notes](28_llm_gpu_serving/01_README.md) | [Interview questions](28_llm_gpu_serving/02_INTERVIEW_QA.md) | [Core answers](28_llm_gpu_serving/03_solution.md) |
 
 ### Repository guide
 
