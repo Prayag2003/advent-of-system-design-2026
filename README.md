@@ -34,6 +34,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 26 | Hotel booking · the last room, atomic updates, and expiring holds | [Design notes](26_hotel_booking/01_README.md) | [Interview questions](26_hotel_booking/02_INTERVIEW_QA.md) | [Core answers](26_hotel_booking/03_solution.md) |
 | 27 | Live chat · WebSockets, room subscriptions, fan-out, and sampling | [Design notes](27_live_chat/01_README.md) | [Interview questions](27_live_chat/02_INTERVIEW_QA.md) | [Core answers](27_live_chat/03_solution.md) |
 | 28 | How GPUs run LLMs · attention, prefill, decode, KV cache, and vLLM | [Design notes](28_llm_gpu_serving/01_README.md) | [Interview questions](28_llm_gpu_serving/02_INTERVIEW_QA.md) | [Core answers](28_llm_gpu_serving/03_solution.md) |
+| 29 | Stock exchange · price-time priority, matching engines, and LMAX | [Design notes](29_stock_exchange/01_README.md) | [Interview questions](29_stock_exchange/02_INTERVIEW_QA.md) | [Core answers](29_stock_exchange/03_solution.md) |
 
 ### Repository guide
 
