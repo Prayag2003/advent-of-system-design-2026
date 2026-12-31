@@ -36,6 +36,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 28 | How GPUs run LLMs · attention, prefill, decode, KV cache, and vLLM | [Design notes](28_llm_gpu_serving/01_README.md) | [Interview questions](28_llm_gpu_serving/02_INTERVIEW_QA.md) | [Core answers](28_llm_gpu_serving/03_solution.md) |
 | 29 | Stock exchange · price-time priority, matching engines, and LMAX | [Design notes](29_stock_exchange/01_README.md) | [Interview questions](29_stock_exchange/02_INTERVIEW_QA.md) | [Core answers](29_stock_exchange/03_solution.md) |
 | 30 | Design review · availability, idempotency, hot shards, retries, and atomicity | [Design notes](30_design_review/01_README.md) | [Interview questions](30_design_review/02_INTERVIEW_QA.md) | [Core answers](30_design_review/03_solution.md) |
+| 31 | New Year countdown · time zones, clock sync, CDN caching, and scheduled scaling | [Design notes](31_new_year_countdown/01_README.md) | [Interview questions](31_new_year_countdown/02_INTERVIEW_QA.md) | [Core answers](31_new_year_countdown/03_solution.md) |
 
 ### Repository guide
 
