@@ -41,17 +41,9 @@ Use this playbook when the user requests a roadmap, slides, a recording edit, co
 - **Keep controls quick and familiar.** Put frequent actions close together and give them generous hit areas (Fitts's law). Keep visible choices focused (Hick's law) and group related details (Miller's law). Follow familiar playback and navigation conventions (Jakob's law). Accept harmless formatting variations in viewer input and return a consistent result (Postel's law).
 - **Separate UI timing from lesson pacing.** Aim for feedback within 400 ms (Doherty threshold), with common UI transitions under 300 ms and subtler movement for repeated actions. Give instructional beats time to read and settle. Respect reduced-motion preferences for decorative UI effects.
 
-#### Motion reference library
+#### Motion patterns
 
-- General motion studies. [Reel 1](https://www.instagram.com/reel/Dfo34YDh7Js/) · [Reel 2](https://www.instagram.com/reel/DfhOfFkMDPM/) · [Reel 3](https://www.instagram.com/reel/DgjQozUN0mK/)
-- 2D animation and effects. [Reel](https://www.instagram.com/reel/DfphRvFBx54/)
-- 3D animation. [Reel 1](https://www.instagram.com/reel/DfYgWg-zNTM/) · [Reel 2](https://www.instagram.com/reel/DfxptmQSYaf/)
-
-Review publicly playable references for pacing, staging, easing, and depth. Apply the techniques to original lesson artwork and examples.
-
-#### Patterns from the reel review
-
-- **Keep a system map on screen as the stage changes.** The AWS reel keeps a stage rail above an isometric service map and moves the active marker between Edge, Compute, and Data (around 8, 44, and 81 seconds). Adapt the idea with a consistent component layout, a clear current stage, and one highlighted route in an end-to-end architecture clip. [AWS architecture](https://www.instagram.com/reel/Dfo34YDh7Js/)
+- **Keep a system map on screen as the stage changes.** Keep the components in place and highlight the active route as a request moves from the edge through compute to storage.
 - **Demonstrate one motion rule with a matched comparison.** The UX reel keeps the current principle highlighted and places paired examples below it (around 1 second for impact, 4.5 seconds for focus, and 8 seconds for easing). Use the same object, framing, and starting state in both examples so the effect of the motion reads immediately. [UX and animation principles](https://www.instagram.com/reel/DfphRvFBx54/)
 - **Move from a scale figure to a concrete trace.** The GitHub reel opens with a layered system overview, gives scale its own frames, and then follows a specific branch, webhook delivery, and runner step (around 15, 57, and 82 seconds). For system design lessons, give each estimate room to read, then follow one real-looking request or event through the parts that explain that number. [GitHub system design](https://www.instagram.com/reel/DfhOfFkMDPM/)
 - **Use small multiples for a recap.** The AI engineering reel keeps its concept cards in stable positions while the diagrams inside them update (compare 1.3, 4.5, and 8 seconds). For a lesson recap, keep card positions and scales fixed and animate one card or tightly related group at a time. Reserve the full media area for the detailed walkthrough. [AI engineering concepts](https://www.instagram.com/reel/DgjQozUN0mK/)

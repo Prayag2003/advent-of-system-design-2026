@@ -9,7 +9,7 @@ I worked through [Advent of System Design](https://www.devmaxx.dev/advent) from 
   <a href="assets/readme/new-year.png"><img src="assets/readme/new-year.png" width="41%" alt="Happy New Year completion card with an ASCII tree and fireworks, showing 31 days, 171 stars and 31 gold"></a>
 </p>
 
-[Browse all 31 lessons](#contents) · [Explore project visuals](#project-gallery) · [Watch the walkthroughs](https://www.youtube.com/@prayagbhatt_dev)
+[Browse all 31 lessons](#contents) · [Explore project visuals](#project-gallery)
 
 ## Contents
 
