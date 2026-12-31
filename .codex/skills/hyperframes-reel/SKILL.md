@@ -1,9 +1,11 @@
 ---
 name: hyperframes-reel
-description: Edit narrated screen recordings and Advent of System Design episodes for Instagram Reels using HyperFrames, or prepare the landscape video and custom thumbnail for a standard YouTube upload. Use for new episodes and revisions to existing reels or covers.
+description: Edit narrated recordings, create AI-assisted animated explainers and prepare Instagram Reels, YouTube walkthroughs and covers for Advent of System Design.
 ---
 
 # HyperFrames Reel
+
+For a new explainer without footage, follow the [AI-assisted animation workflow](README.md#ai-assisted-animation). For a recording, use the editing workflows below.
 
 ## Talking-head footage with animated slides
 
@@ -26,7 +28,7 @@ Use the [narrated video workflow](README.md#talking-head-recording-with-separate
 
 - Start with a stable crop that fits the full diagram, table, or relevant part of the screen above the presenter. Keep the presenter framing steady. Let the slide's own animation carry motion when it already guides attention.
 - Add a close-up when the viewer needs to read a small formula, header, control, or result. Time the move to the narration, then hold through the whole explanation. Group related rows and controls in one frame. Return to a wider crop when surrounding context matters, ideally at a slide change or existing cut.
-- Review the edit in motion at phone size. Check that each move reveals something useful, every important label remains in frame, and related shots feel continuous across cuts. For a custom screen-and-camera crop, see the editable source-time cues and direct-source renderer in the [Day 4 Instagram project](../../../04_pastebin/video-projects/day-04-instagram/README.md).
+- Review the edit in motion at phone size. Check that each move reveals something useful, every important label remains in frame, and related shots feel continuous across cuts. For a custom screen-and-camera crop, use the [cursor zoom workflow](../cursor-zoom/SKILL.md) and composite from the original recording.
 
 ## Build and export the Instagram Reel
 
@@ -49,11 +51,11 @@ Write a JSON brief with this shape. Times are seconds into the recording. The fi
 }
 ```
 
-Run the script using its path within this skill:
+Run from the repository root with your recording and brief in the day's folders.
 
 ```sh
-python3 scripts/episode.py create recording.mov brief.json day-02-hyperframes
-python3 scripts/episode.py render day-02-hyperframes day-02-instagram.mp4
+python3 .codex/skills/hyperframes-reel/scripts/episode.py create 02_rate_limiter/media/recording.mov 02_rate_limiter/video-projects/brief.json 02_rate_limiter/video-projects/day-02-hyperframes
+python3 .codex/skills/hyperframes-reel/scripts/episode.py render 02_rate_limiter/video-projects/day-02-hyperframes 02_rate_limiter/media/day-02-instagram.mp4
 ```
 
 Use `--trim-side-px` on `create` only for verified padding. The project is editable in HyperFrames. For revisions, build on the existing project and only change the requested elements. The script's render mode is for projects it scaffolded and preserves the original audio and timing. Use native HyperFrames rendering for other existing projects, or follow the same graphics-only render and direct-source FFmpeg composite if restoring screen detail.

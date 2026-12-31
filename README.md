@@ -46,6 +46,7 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | [Project instructions](AGENTS.md) | Canonical repository location and organization rules for future work |
 | [Daily authoring instructions](.codex/instructions/LESSON_AUTHOR_INSTRUCTIONS.md) | Paste-ready brief for the three daily write-ups |
 | [Episode playbook](.codex/instructions/EPISODE_PLAYBOOK.md) | Roadmaps, slides, recordings, and publishing assets when requested |
+| [Project skills](.codex/README.md) | Motion diagrams, narrated edits, AI-assisted video creation and cursor zooms |
 
 ## How to use these notes
 

@@ -122,7 +122,7 @@ def create(source, brief_path, project, side_trim):
             '    <!-- recording:end -->\n' + "\n".join(hosts) + "\n  </main>\n</body>\n</html>\n"
         )
         (draft / "episode.json").write_text(json.dumps({
-            "source": str(source), "rate": rate, "width": width, "height": height,
+            "source": os.path.relpath(source, project.resolve()), "rate": rate, "width": width, "height": height,
             "left": left, "top": top, "duration": duration,
         }, indent=2) + "\n")
         draft.rename(project)
@@ -142,7 +142,7 @@ def render(project, output):
     if output.exists() or output.suffix.lower() != ".mp4":
         raise ValueError("Choose a new .mp4 output path.")
     settings = json.loads((project / "episode.json").read_text())
-    source = Path(settings["source"]).resolve(strict=True)
+    source = (project / settings["source"]).resolve(strict=True)
     _, audio, _, _ = inspect(source)
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)

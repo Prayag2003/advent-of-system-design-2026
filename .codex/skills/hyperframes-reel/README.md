@@ -2,7 +2,7 @@
 
 See [SKILL.md](SKILL.md) for the reusable editing workflow. The helper and base layout are in `scripts/episode.py` and `assets/reel.css`.
 
-For this repo's Day 1 example, see [`01_url_shortener/video-projects/day-01-hyperframes/`](../../../01_url_shortener/video-projects/day-01-hyperframes/) and its rendered deliverables in [`01_url_shortener/media/`](../../../01_url_shortener/media/).
+Start with the day's [design notes](../../../README.md#contents) and the [episode playbook](../../instructions/EPISODE_PLAYBOOK.md). Use the sample plan below with local recordings. The narrated editor uses macOS system fonts.
 
 ## Talking-head recording with separate animated slides
 
@@ -45,6 +45,16 @@ python3 .codex/skills/hyperframes-reel/scripts/narrated.py render PATH/TO/edit-p
 
 Faster Whisper downloads its model on the first transcription. Inference runs locally. If you enter numeric source times directly, start with `render --check`. When a phrase has zero or several matches, use a longer phrase or enter the exact time. Keep editorial decisions such as restarts, pacing, and animation cue points in the plan.
 
-Use `--scene walkthrough --work-dir /tmp/episode-preview` for a preview and `--platform youtube` for a single export. Use `--output-dir /tmp/episode-review` to save trial exports separately. Existing exports are protected unless you specify `--replace`. The [real Day 17 plan](../../../17_database_sharding/video-projects/day-17-edit/edit-plan.json) includes both layouts, cuts, and animation beats.
+Use `--scene walkthrough --work-dir /tmp/episode-preview` for a preview and `--platform youtube` for a single export. Use `--output-dir /tmp/episode-review` to save trial exports separately. Existing exports are protected unless you specify `--replace`.
 
 For a routine Codex edit, ask “Use the narrated video workflow. The recording and slides are in Day NN. Draft the timing plan, check the cues, and render YouTube and Instagram.” The script handles the export. Use a model to review a tricky match or make editorial choices.
+
+## AI-assisted animation
+
+Use this workflow for a narrated explainer built from scratch. The [Day 31 countdown](../../../31_new_year_countdown/01_README.md) gives a worked example.
+
+1. Write a spoken hook and a short outline. For each beat, record the starting state, what changes and what the viewer should see afterward. For the countdown, show midnight beside a phone reading 11:57 PM, then animate the time request and reply.
+2. Use the available audio tool with an approved narrator. Record clean speech in sections. Keep the script, original takes and word timings together locally. Check numbers and names against the lesson. Time the animation to the actual speech.
+3. Build each scene in the episode's `video-projects/` folder. Use a shared timeline for the narration, captions, camera moves and sound cues. Change the setting when the topic changes. Show a close-up when the viewer needs to read a value.
+4. Mix effects at the relevant actions and lower the music under the voice. Use original or authorized audio. Keep private voice references, service credentials and continuation files outside Git.
+5. Compose portrait and landscape versions separately. Check captions on a phone, review the opening and each scene change, and verify the exports with FFprobe and a full FFmpeg decode. For cover art, use the available image tool and check the profile crop.

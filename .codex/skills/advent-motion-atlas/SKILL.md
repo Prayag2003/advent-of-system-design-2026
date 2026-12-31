@@ -5,7 +5,7 @@ description: Build or revise interactive lesson maps and short animated system d
 
 # Advent Motion Atlas
 
-Read the current episode's design notes before drawing its system. Use the [write-up guide](../../instructions/DAY_WRITEUP_GUIDE.md) and the Day 3 [atlas](../../../03_caching/roadmap/README.md) as references. Keep the existing interactive lesson available when building a separate map or alternative presentation.
+Read the current episode's design notes before drawing its system. Use the [write-up guide](../../instructions/DAY_WRITEUP_GUIDE.md) and the [Day 3 caching lesson](../../../03_caching/01_README.md) as references. Keep the existing interactive lesson available when building a separate map or alternative presentation.
 
 ## Write each checkpoint
 
@@ -18,7 +18,7 @@ Read the current episode's design notes before drawing its system. Use the [writ
 
 - Use a canvas for the terrain, path, and mini-map. Use native HTML buttons for checkpoint pins and controls, and a labeled dialog with a native video player. Draw the path and place pins from the same world coordinates. Keep user controls in screen space when the camera pans or zooms.
 - Support mouse drag, scroll zoom, touch pan and pinch, a fit control, and a checkpoint list. Pause video when the viewer returns to the map. Count a checkpoint as watched on playback completion; tolerate storage being unavailable. Keep all clips playable in the normal entry point using relative episode paths.
-- Put editable animation sources under the episode's `video-projects/` and MP4 exports under `media/`. Use the repo [HyperFrames reel workflow](../hyperframes-reel/SKILL.md) for video work. For animation without footage, use the [Day 3 strategy project](../../../03_caching/video-projects/day-03-strategy-clips/README.md) for a deterministic timeline and individual clip exports. Reuse clips by path where practical.
+- Put editable animation sources under the episode's `video-projects/` and MP4 exports under `media/`. Use the repo [HyperFrames reel workflow](../hyperframes-reel/SKILL.md) for video work. For animation without footage, define a timed sequence of state changes for each checkpoint and export each clip separately. Reuse clips by path where practical.
 - For short learning routes, use the user's runtime target. The Day 3 example has eight clips and 2 minutes 26 seconds of playback. Each clip can also be played on its own.
 
 ## Review and index
