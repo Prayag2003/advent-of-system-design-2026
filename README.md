@@ -1,6 +1,15 @@
 # Advent of System Design 2026
 
-Concise, interview-ready notes for each Advent of System Design problem. Each day turns the prompt into requirements, sizing, design choices, trade-offs, and diagrams you can use to explain the system aloud. This repository is the canonical home for episode context, source recordings, editable video projects, exports, thumbnails, and reusable workflows.
+**31 days · 171 stars · Gold on all 31 challenges**
+
+I worked through [Advent of System Design](https://www.devmaxx.dev/advent) from a URL shortener to a New Year countdown for 25 million users. Each lesson includes design notes, interview questions and worked answers.
+
+<p align="center">
+  <a href="assets/readme/completion-calendar.png"><img src="assets/readme/completion-calendar.png" width="54%" alt="December challenge calendar with a gold result on each of the 31 days"></a>
+  <a href="assets/readme/new-year.png"><img src="assets/readme/new-year.png" width="41%" alt="Happy New Year completion card with an ASCII tree and fireworks, showing 31 days, 171 stars and 31 gold"></a>
+</p>
+
+[Browse all 31 lessons](#contents) · [Explore project visuals](#project-gallery) · [Watch the walkthroughs](https://www.youtube.com/@prayagbhatt_dev)
 
 ## Contents
 
@@ -38,7 +47,30 @@ Concise, interview-ready notes for each Advent of System Design problem. Each da
 | 30 | Design review · availability, idempotency, hot shards, retries, and atomicity | [Design notes](30_design_review/01_README.md) | [Interview questions](30_design_review/02_INTERVIEW_QA.md) | [Core answers](30_design_review/03_solution.md) |
 | 31 | New Year countdown · time zones, clock sync, CDN caching, and scheduled scaling | [Design notes](31_new_year_countdown/01_README.md) | [Interview questions](31_new_year_countdown/02_INTERVIEW_QA.md) | [Core answers](31_new_year_countdown/03_solution.md) |
 
-### Repository guide
+## Project gallery
+
+Select an image to open the lesson behind it.
+
+| [Day 12 · Video streaming](12_video_streaming/01_README.md) | [Day 13 · Ride sharing](13_ride_sharing/01_README.md) |
+| --- | --- |
+| [![A video encoder prepares five quality levels for delivery through a CDN](assets/readme/video-streaming.jpg)](12_video_streaming/01_README.md) | [![A ride-sharing app finds nearby drivers and reserves a pickup at Central Station](assets/readme/ride-sharing.jpg)](13_ride_sharing/01_README.md) |
+| **[Day 14 · Web crawler](14_web_crawler/01_README.md)** | **[Day 15 · Payments](15_payments/01_README.md)** |
+| [![A crawler discovers new links and fetches pages at a controlled rate](assets/readme/web-crawler.jpg)](14_web_crawler/01_README.md) | [![A checkout receipt shows how a single 100-dollar charge is split between the seller and the platform](assets/readme/payments.jpg)](15_payments/01_README.md) |
+| **[Day 16 · Metrics pipeline](16_metrics_pipeline/01_README.md)** | **[Day 17 · Database sharding](17_database_sharding/01_README.md)** |
+| [![A missing latency sample leaves a gap between measurements](assets/readme/metrics-pipeline.jpg)](16_metrics_pipeline/01_README.md) | [![A database splits its rows across three shards](assets/readme/database-sharding.jpg)](17_database_sharding/01_README.md) |
+| **[Day 18 · Collaborative documents](18_collaborative_docs/01_README.md)** | **[Day 23 · Checkout saga](23_checkout_saga/01_README.md)** |
+| [![Alice sends an edit through a sync server to the operation log](assets/readme/collaborative-docs.jpg)](18_collaborative_docs/01_README.md) | [![AWS Step Functions coordinates inventory, payment and shipping during checkout](assets/readme/checkout-saga.jpg)](23_checkout_saga/01_README.md) |
+| **[Day 24 · Parcel tracking](24_parcel_tracking/01_README.md)** | **[Day 27 · Live chat](27_live_chat/01_README.md)** |
+| [![A parcel and scanner illustrate event tracking with Kafka](assets/readme/parcel-tracking.jpg)](24_parcel_tracking/01_README.md) | [![A live chat gateway fans out 50 messages per second into 10 million deliveries per second](assets/readme/live-chat.jpg)](27_live_chat/01_README.md) |
+| **[Day 29 · Stock exchange](29_stock_exchange/01_README.md)** | **[Day 31 · New Year countdown](31_new_year_countdown/01_README.md)** |
+| [![A brass matching engine brings buy and sell orders together](assets/readme/matching-engine.jpg)](29_stock_exchange/01_README.md) | [![A midnight clock tower surrounded by servers and fireworks for a countdown serving 25 million users](assets/readme/midnight.jpg)](31_new_year_countdown/01_README.md) |
+
+<p align="center">
+  <a href="25_famous_outages/01_README.md"><img src="assets/readme/outages.jpg" width="32%" alt="Day 25. Seven famous outages and the Knight Capital trading failure"></a>
+  <a href="28_llm_gpu_serving/01_README.md"><img src="assets/readme/gpu-inference.jpg" width="32%" alt="Day 28. How GPUs run LLMs using prefill, decode, the KV cache and vLLM"></a>
+</p>
+
+## Repository guide
 
 | File | Purpose |
 | --- | --- |
