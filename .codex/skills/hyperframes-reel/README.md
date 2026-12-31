@@ -18,8 +18,8 @@ Example cue plan stored at `NN_topic/video-projects/narrated/cues.json`:
 {
   "episode": {"day": "Day 18", "topic": "Collaborative Documents"},
   "sources": {
-    "youtube": {"file": "../../media/take.mov", "output": "../../media/Day18-YouTube.mp4"},
-    "instagram": {"file": "../../media/take.mov", "output": "../../media/Day18-Instagram.mp4"}
+    "landscape": {"file": "../../media/take.mov", "output": "../../media/Day18-Landscape.mp4"},
+    "portrait": {"file": "../../media/take.mov", "output": "../../media/Day18-Portrait.mp4"}
   },
   "end": 38.4,
   "cuts": [],
@@ -45,9 +45,9 @@ python3 .codex/skills/hyperframes-reel/scripts/narrated.py render PATH/TO/edit-p
 
 Faster Whisper downloads its model on the first transcription. Inference runs locally. If you enter numeric source times directly, start with `render --check`. When a phrase has zero or several matches, use a longer phrase or enter the exact time. Keep editorial decisions such as restarts, pacing, and animation cue points in the plan.
 
-Use `--scene walkthrough --work-dir /tmp/episode-preview` for a preview and `--platform youtube` for a single export. Use `--output-dir /tmp/episode-review` to save trial exports separately. Existing exports are protected unless you specify `--replace`.
+Use `--scene walkthrough --work-dir /tmp/episode-preview` for a preview and `--platform landscape` for a single export. Use `--output-dir /tmp/episode-review` to save trial exports separately. Existing exports are protected unless you specify `--replace`.
 
-For a routine Codex edit, ask “Use the narrated video workflow. The recording and slides are in Day NN. Draft the timing plan, check the cues, and render YouTube and Instagram.” The script handles the export. Use a model to review a tricky match or make editorial choices.
+For a routine Codex edit, ask “Use the narrated video workflow. The recording and slides are in Day NN. Draft the timing plan, check the cues, and render both formats.” The script handles the export. Use a model to review a tricky match or make editorial choices.
 
 ## AI-assisted animation
 

@@ -17,8 +17,8 @@ FPS = 60
 INK, MUTED, SIGNAL = "#f1f6ff", "#b9c8e4", "#a9e8ff"
 AMBER = "#ffda8f"
 FORMATS = {
-    "youtube": (1920, 1080),
-    "instagram": (1080, 1920),
+    "landscape": (1920, 1080),
+    "portrait": (1080, 1920),
 }
 
 
@@ -92,7 +92,7 @@ def create_plate(folder, platform, scene, branding):
     title = Image.new("RGBA", (width,height))
     overlay = ImageDraw.Draw(title)
 
-    if presenter and platform == "youtube":
+    if presenter and platform == "landscape":
         label(overlay, (104, 267), "ADVENT OF SYSTEM DESIGN   /   " + branding["day"].upper(), 25, SIGNAL, True)
         label(overlay, (101, 365), scene["title"], 88, INK, True, 2)
         label(overlay, (105, 620), scene["line"], 32, MUTED)
@@ -106,7 +106,7 @@ def create_plate(folder, platform, scene, branding):
         overlay.rounded_rectangle((69, 289, 166, 296), radius=4, fill=AMBER)
         camera = (33, 799, 1014, 825)
         artwork = None
-    elif platform == "youtube":
+    elif platform == "landscape":
         artwork = (30, 30, 1360, 1020)
         camera = (1421, 619, 468, 395)
         draw.rounded_rectangle((1405, 30, 1891, 1050), radius=24, fill="#141d34", outline="#35486d", width=2)
@@ -165,7 +165,7 @@ def camera_filter(parts, begin, platform, box, presenter, layout):
             filters.append(f"[v{i}]trim=start_frame={a-begin}:end_frame={b-begin},setpts=PTS-STARTPTS[p{i}]")
         filters.append("".join(f"[p{i}]" for i in range(len(parts)))+f"concat=n={len(parts)}:v=1:a=0[take]")
     _, _, w, h = box
-    if platform == "youtube":
+    if platform == "landscape":
         crop = "crop=1130:1080:395:0," if presenter else "crop=1280:1080:320:0,"
         placement = f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,{crop}"
     elif layout == "portrait-bottom":
@@ -191,7 +191,7 @@ def render_scene(folder, platform, source, index, scene, start, end, gaps, brand
     cam_x, cam_y, _, _ = camera_box
     inputs = ["-ss", seconds(seek-source["shift"]), "-i", source["file"], "-i", background, "-i", title]
     filters = camera_filter(parts, seek, platform, camera_box, presenter, source["layout"])
-    if presenter or platform == "youtube":
+    if presenter or platform == "landscape":
         filters.extend([
             f"color=c=0x090d17:s={width}x{height}:r={FPS}[canvas]",
             "[canvas][1:v]overlay[base]",
@@ -202,7 +202,7 @@ def render_scene(folder, platform, source, index, scene, start, end, gaps, brand
         artwork_x, artwork_y, _, _ = artwork
         inputs.extend(["-i", scene["asset"]])
         filters.append(animated_slide_filter(3, artwork, scene, start, end, gaps, duration))
-        if platform=="instagram":
+        if platform=="portrait":
             # Show the matte only over the reserved diagram area.
             filters.append("[1:v]crop=1080:1127:0:0[upper]")
             filters.append("[camera][upper]overlay[with-camera]")

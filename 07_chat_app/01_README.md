@@ -1,6 +1,6 @@
 # Day 7 · WebSockets, acks, and delivering every chat message
 
-[Interactive roadmap](roadmap/index.html) · [Interview practice](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md) · [Checkpoint clips](media/README.md) · [Editable animations](video-projects/chat-relay/README.md) · [YouTube thumbnail](media/YouTube-Day07-Chat-App-Thumbnail.jpg)
+[Interactive roadmap](roadmap/index.html) · [Interview practice](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md) · [Checkpoint clips](media/README.md) · [Editable animations](video-projects/chat-relay/README.md)
 
 ## 1. Problem
 

@@ -1,6 +1,6 @@
 # Day 31 · A New Year countdown for 25 million users
 
-[Instagram Reel](media/Day31-Midnight-Instagram.mp4) · [YouTube walkthrough](media/Day31-Midnight-YouTube.mp4) · [Interview practice](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md) · [Video project](video-projects/midnight/README.md)
+[Interview practice](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md) · [Video project](video-projects/midnight/README.md)
 
 ## 1. Problem
 

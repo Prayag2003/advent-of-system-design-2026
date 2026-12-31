@@ -44,44 +44,30 @@ Use this playbook when the user requests a roadmap, slides, a recording edit, co
 #### Motion patterns
 
 - **Keep a system map on screen as the stage changes.** Keep the components in place and highlight the active route as a request moves from the edge through compute to storage.
-- **Demonstrate one motion rule with a matched comparison.** The UX reel keeps the current principle highlighted and places paired examples below it (around 1 second for impact, 4.5 seconds for focus, and 8 seconds for easing). Use the same object, framing, and starting state in both examples so the effect of the motion reads immediately. [UX and animation principles](https://www.instagram.com/reel/DfphRvFBx54/)
-- **Move from a scale figure to a concrete trace.** The GitHub reel opens with a layered system overview, gives scale its own frames, and then follows a specific branch, webhook delivery, and runner step (around 15, 57, and 82 seconds). For system design lessons, give each estimate room to read, then follow one real-looking request or event through the parts that explain that number. [GitHub system design](https://www.instagram.com/reel/DfhOfFkMDPM/)
-- **Use small multiples for a recap.** The AI engineering reel keeps its concept cards in stable positions while the diagrams inside them update (compare 1.3, 4.5, and 8 seconds). For a lesson recap, keep card positions and scales fixed and animate one card or tightly related group at a time. Reserve the full media area for the detailed walkthrough. [AI engineering concepts](https://www.instagram.com/reel/DgjQozUN0mK/)
-- **Use one continuous world to explain layers.** The caching reel revisits a night city for the client cache (around 15 seconds), edge CDN (29 seconds), gateway cache (42 seconds), and database buffer pool (54 seconds). Each stop adds a prominent layer label. Use a stable world or map to build orientation, then move the camera or shift focus to the layer that just handled the request. Let a restrained highlight distinguish a hit from continued travel. [Caching layers](https://www.instagram.com/reel/DfYgWg-zNTM/)
-- **Make invisible queue behavior physical.** The Kafka and RabbitMQ reel starts with tiles and arrows on a light isometric grid. Later it gives workers distinct blocks and calls out a missing acknowledgment around 96 seconds. For a lesson on leases or retries, show a familiar packet at a specific worker, hold the failure state, and animate who gets the next attempt. Keep the silhouettes readable with or without shadows. [Kafka and RabbitMQ](https://www.instagram.com/reel/DfxptmQSYaf/)
+- **Demonstrate one motion rule with a matched comparison.** Use the same object, framing, and starting state in both examples so the effect of the motion reads immediately.
+- **Move from a scale figure to a concrete trace.** For system design lessons, give each estimate room to read, then follow one real-looking request or event through the parts that explain that number.
+- **Use small multiples for a recap.** For a lesson recap, keep card positions and scales fixed and animate one card or tightly related group at a time. Reserve the full media area for the detailed walkthrough.
+- **Use one continuous world to explain layers.** Label the client cache, edge, gateway and database buffer pool as the camera moves between them. Use a stable world or map to build orientation, then move the camera or shift focus to the layer that just handled the request. Let a restrained highlight distinguish a hit from continued travel.
+- **Make invisible queue behavior physical.** For a lesson on leases or retries, show a familiar packet at a specific worker, hold the failure state, and animate who gets the next attempt. Keep the silhouettes readable with or without shadows.
 
 ## Narrated recordings
 
 1. Use the repo-scoped `.codex/skills/hyperframes-reel/SKILL.md`. Inspect the original recording for dimensions, frame rate, audio, and transitions. Export directly from the original and preserve its frame rate, sound, and timing unless the brief calls for a change.
-2. Crop browser chrome and unused margins. In Instagram walkthroughs, place the lesson above the presenter. For standard YouTube videos, keep landscape framing. Reuse the original footage path where practical.
+2. Crop browser chrome and unused margins. In portrait walkthroughs, place the lesson above the presenter. Keep the original framing for landscape recordings. Reuse the original footage path where practical.
 3. Check duration, dimensions, frame rate, audio sync, readability, and transitions. If you copied the original audio stream, a stream hash can verify the payload.
 
 ## Thumbnails and covers
 
 - Use the approved genuine smiling photo or an unaltered smiling frame from a recording. Preserve the presenter's expression. Crop, frame, and match color around the portrait.
-- Use a short topic title and one visual from the lesson. Compose standard YouTube thumbnails at 16:9 and Instagram Reel covers at 9:16. Check the face, title, and visual in the phone and profile crops.
+- Use a short topic title and one visual from the lesson. Compose landscape thumbnails at 16:9 and portrait video covers at 9:16. Check the face, title, and visual in the phone and profile crops.
 - Save the final artwork and episode-specific source assets under `media/`. Keep the editable cover under `video-projects/` and document the source photo or recording time, crop, and export steps.
 
 ## Publishing copy
 
-- **YouTube.** Follow the supplied sample's structure. Open with “Welcome to Day NN of Advent of System Design! 🎄” and state the viewer's problem. Include a **My Social Handles** block, four to seven topics from the episode, what the viewer will learn, and a series subscribe line.
-- **YouTube title.** When requested, save a copy-ready title in the episode’s `media/YouTube-title.txt`. Lead with the video’s main question or topic and include the day number.
-- **Instagram.** Lead with the viewer's problem or a concrete question. Name the day and topic, describe the demo briefly, and close with a question for the comments. Use “link in bio” when the destination is available there.
-- Use direct links for the creator's approved profiles, such as LinkedIn, Instagram, GitHub, and Chess.com, when supplied or recorded in `channel/`. Include the Day's design notes when the public URL is verified. Use plain URLs in the ready-to-paste files.
-- Include relevant lesson sources and motion credits in requested YouTube descriptions and Instagram captions. Use direct links in YouTube copy and readable source titles or creator credits with links as appropriate in Instagram copy. For Day 17, pull the technical references from the day's design notes and credit the setupashwin reel recorded in [Motion references](MOTION_REFERENCES.md).
-- Match the episode's terms, examples, and numbers. Save the requested descriptions as `YouTube-description.txt` and `Instagram-caption.txt` under the episode's `media/` folder. Keep reusable channel copy in `channel/`; do not add YouTube-description links to lesson READMEs.
-
-### Discovery tags
-
-- Prepare **10–15 distinct hashtags per episode** and put them on the last line of both `media/YouTube-description.txt` and `media/Instagram-caption.txt`. Mix broad audience terms such as `#SystemDesign` and `#BackendEngineering` with terms tied to the demo, such as `#DisasterRecovery`, `#DNSFailover`, and `#Debezium`. Put the five strongest Instagram choices first.
-- Save the full set as one comma-separated line in `media/YouTube-tags.txt` for the YouTube Studio **Tags** field. Put the strongest topic phrase in the title and opening description, where viewers can see it. [YouTube guidance on tags](https://support.google.com/youtube/answer/146402).
-- The Instagram file holds the full draft hashtag set. For a Reel upload, use the first five hashtags to fit Instagram’s caption limit. Use the other strong search phrases naturally in the caption when they describe the episode. [Instagram Creators hashtag guidance](https://www.threads.com/@creators/post/DSalXGPCWM4).
-
-### YouTube chapters
-
-- Build chapters from the actual final recording or published cut, not from an imagined outline. Inspect the source with `ffprobe` and verify each boundary on the video at the nearest second.
-- Start with `00:00`, use ascending `MM:SS` values, include at least three chapters, and keep each chapter long enough to be useful. Chapter titles should describe the section that begins at that timestamp.
-- If only the original recording is available, use it as the source of truth and record that choice in the episode's media README. If the final upload is later re-edited, re-time the chapters before publishing.
-- Keep chapters in the ready-to-paste `media/YouTube-description.txt` and run a final check for monotonic timestamps, valid duration, and links before handing off the episode.
+- Open with the problem and a concrete question. Name the day and topic, explain the demo and give readers a reason to try it.
+- Use the lesson's numbers, terminology and technical references. Save the title, description, short caption and keywords under the episode's `media/` folder.
+- Use `Landscape-description.txt` for the long description and `Portrait-caption.txt` for the short caption. Keep reusable channel copy in `channel/`.
+- When requested, put relevant hashtags at the end of the copy. Keep the strongest terms in the title and opening lines.
+- Verify chapter boundaries against the final recording with FFprobe. Start at `00:00` and use increasing `MM:SS` timestamps. Check links before sharing.
 
 The root README row links only to the three daily write-ups.

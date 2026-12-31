@@ -4,10 +4,6 @@ Someone follows another hundred accounts and their home feed takes seconds to op
 
 **Day 6 files** · [Daily Feed Design](roadmap/index.html) · [Interactive lessons](slides/index.html) · [Design decisions and trade-offs](03_solution.md) · [Interview discussion](02_INTERVIEW_QA.md)
 
-## Covers
-
-[YouTube thumbnail](media/YouTube-Day06-Daily-Feed-Design-Thumbnail.jpg) · [Instagram Reel cover](media/Instagram-Day06-Daily-Feed-Design-Cover.png)
-
 ## 1. Problem and given data
 
 Readers open the app many times a day. Most authors have a few hundred followers, while a few celebrities have tens of millions.

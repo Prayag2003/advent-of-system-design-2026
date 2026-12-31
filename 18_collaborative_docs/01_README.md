@@ -2,7 +2,7 @@
 
 [Series index](../README.md) · [Interview Q&A](02_INTERVIEW_QA.md) · [Worked answers](03_solution.md) · [Open the slides](dist/collaborative-docs/index.html) · [Editable slide project](video-projects/collaborative-docs/README.md)
 
-[Recording script](video-projects/day-18-edit/recording-script.md) · [YouTube video](media/Day18-Collaborative-Docs-YouTube.mp4) · [Instagram video](media/Day18-Collaborative-Docs-Instagram.mp4) · [Editable video project](video-projects/day-18-edit/README.md)
+[Recording script](video-projects/day-18-edit/recording-script.md) · [Editable video project](video-projects/day-18-edit/README.md)
 
 ## Contents
 
