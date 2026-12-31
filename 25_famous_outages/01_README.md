@@ -71,6 +71,14 @@ Use a durable stage transition such as `OBSERVING → PAUSED` or `OBSERVING → 
 
 ## 6. Seven failure paths
 
+![GitLab’s failed database dumps left a six-hour-old snapshot as the recovery option.](assets/restore-snapshot.jpg)
+
+**GitLab, 2017.** A scheduled restore test would have exposed the missing dumps before the outage.
+
+![Facebook’s backbone outage also cut access to its repair tools.](assets/recovery-network.jpg)
+
+**Facebook, 2021.** An independent access path lets engineers reach the systems they need to repair.
+
 | Incident | What let the damage spread | What to test |
 | --- | --- | --- |
 | GitLab, 2017 | A primary database was wiped. Dumps had failed and warning emails bounced. | Restore a recent copy and verify data. Alert on missing or stale backups. [GitLab](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/) |

@@ -143,6 +143,8 @@ sequenceDiagram
     W->>W: Deduplicate and aggregate
 ```
 
+![The browser requests a short code, receives a 302 redirect and follows the destination URL while a worker counts the click.](assets/redirect.png)
+
 **Data model sketch:** `Link(code PRIMARY KEY, destination_url, created_at, expires_at, owner/campaign_id, status)`. Click events can use event ID and code, then be aggregated asynchronously. Keep a unique constraint on `code` as a final guard.
 
 ## Interview preparation

@@ -103,6 +103,10 @@ Across the eight gateways, give each key a local bucket **per gateway** with cap
 
 The paid burst is 30 requests evenly spread: each gateway sees 3 or 4. Its bucket holds 4, and receives about 4.73 tokens every 4 seconds (capped at 4), so the specified burst passes immediately. Paid rate is 450/min, below the hard ceiling. If a gateway gets more than 4 of a burst, it may reject early; the stated even-spread assumption avoids that. Never change partition count by minting fresh local quotas mid-window.
 
+![A full four-token bucket admits four rapid requests and returns HTTP 429 on the fifth.](assets/token-bucket.png)
+
+Each green dot is a token left **after** the request. A fifth request to this gateway gets a `429` if it arrives before the next whole token is available.
+
 ## 7. End-to-end request / response journey
 
 1. Client sends an authenticated request; edge applies broad DDoS and bot signals.

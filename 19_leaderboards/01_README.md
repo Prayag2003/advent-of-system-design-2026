@@ -92,6 +92,8 @@ For the ascending search on slide 9, the example scores are **10, 20, 30, 40, 50
 
 The span total counts the target, so **ZRANK = 6 − 1 = 5**. To calculate the highest-first index with **8** players, use **8 − 1 − 5 = 2**, equivalent to **ZREVRANK**. The game displays **#3**. When equal scores exist, Redis applies its member ordering to determine the exact position.
 
+![Redis crosses spans of three, two and one to reach score 60, giving zero-based rank five.](assets/skip-list.jpg)
+
 Expected sorted-set rank lookup is **O(log N)**. `log₂(50,000,000) ≈ 26` illustrates the scale of logarithmic growth. Real traversals depend on the shape of Redis's skip list. [Redis sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/), [ZREVRANK](https://redis.io/docs/latest/commands/zrevrank/).
 
 ## 5. Trace one match end to end

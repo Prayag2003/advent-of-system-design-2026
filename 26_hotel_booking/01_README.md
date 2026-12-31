@@ -58,6 +58,8 @@ Search reads replicas, which may still show **1 left** after the primary has rec
 
 The primary owns inventory, holds, confirmed bookings and pending notifications. The payment provider owns the charge. The expiry worker and the payment callback compete to change the same hold.
 
+![The replica still shows one room while the primary shows none. The booking checks the primary.](assets/primary-check.jpg)
+
 ## 5. API and data model
 
 | Request | Example |
@@ -104,6 +106,8 @@ RETURNING rooms_left, version
 | Mr. Trump reads again and retries | 8 | 0 rooms, v9 | One row changed |
 
 The failed update means the original conditions no longer match. A fresh read tells the app whether a retry is possible. If the room is gone, stop. If a room remains, check the booking details again and retry with the fresh version. Each successful update must advance the version.
+
+![The old copy is at version 7. The fresh version 8 still has one room available.](assets/version-check.jpg)
 
 This also works for a customer profile. Suppose one person changes the phone number and another changes the address. When the second person saves an old copy, the version check detects the conflict. The app can reload the profile and preserve the new phone number. [Microsoft's optimistic concurrency guide](https://learn.microsoft.com/en-us/ef/core/saving/concurrency)
 

@@ -73,6 +73,8 @@ A buyer's limit is the **most** they will pay. A seller's limit is the **least**
 
 The difference between the highest bid and lowest ask is the **spread**. For example, a $50.06 bid and a $50.10 ask leave a $0.04 spread. A sell at $50.05 can trade with either bid at $50.05 or above.
 
+![The order book shows green bids beside orange asks. Carol leads with 200 shares at $50.06.](assets/order-book.jpg)
+
 ### Why Carol goes first
 
 | Arrival | Buyer | Bid | Waiting before | Filled | Waiting after |
@@ -82,6 +84,8 @@ The difference between the highest bid and lowest ask is the **spread**. For exa
 | 2 | Bob | $50.05 | 300 | 0 | 300 |
 
 The seller's 600 shares meet Carol's 200 first. The trade uses **Carol's resting price of $50.06**. At $50.05, Alice was first, so the remaining 400 go to her. Alice's last 100 stay ahead of Bob's 300. The next best bid is $50.05 for 400 shares in total.
+
+![Alice fills 400 of her 500 shares and keeps the remaining 100 ahead of Bob.](assets/partial-fill.jpg)
 
 ### How a buy walks the book
 
@@ -113,9 +117,15 @@ flowchart TD
 
 The **Disruptor** coordinates work using a shared ring of reusable slots. Imagine event 41 arriving in one slot. The decoder, journal writer and replicator can read that event in parallel. Each tracks progress with its own sequence counter. The core waits until all three have finished the required work for 41, applies it in sequence and emits results. The producer checks progress before reusing a slot.
 
+![The decoder has reached event 40, while the journal and replica are at 39.](assets/disruptor.jpg)
+
+The core can process event 40 once all three readers have reached it.
+
 The ring is temporary. The durable journal is what lets the exchange recover. Output Disruptors handle encoding and delivery by topic, keeping network work outside the business-logic thread. [Input and output Disruptors](https://martinfowler.com/articles/lmax.html)
 
 ## 8. Recover a crashed book
+
+![The snapshot at 40 shows Alice and Bob. Command 41 cancels Alice’s order and command 42 fills 100 shares for Bob.](assets/replay.jpg)
 
 1. Load a snapshot through sequence 40. It includes the remaining quantities and FIFO order at every price.
 2. Apply each logged command starting at 41. If 41 cancels Alice's last 100 and 42 sells 100 at $50.05, Bob now trades. Reversing the commands would give Alice that fill.

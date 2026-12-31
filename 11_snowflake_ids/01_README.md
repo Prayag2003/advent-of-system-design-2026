@@ -113,6 +113,8 @@ id = (elapsed_ms << 24) | (worker_id << 12) | sequence
 
 At elapsed millisecond **1,000**, worker **42** issues `16777388032` with sequence 0 and `16777388033` with sequence 1. At a new millisecond the sequence starts at zero again. Check every field's bounds before packing, and plan an epoch or ID-format migration before the time field fills. Resetting the epoch under the existing ID namespace can repeat values.
 
+![The 64-bit chat ID packs a zero bit, 1,000 milliseconds, worker 42 and sequence zero.](assets/snowflake-fields.jpg)
+
 ### Request paths and trade-offs
 
 - **Successful send.** The server generates an ID in memory, sends the row to the shard, and acknowledges the sender after commit. Timestamp order is approximate across servers. Within one timestamp, worker bits break cross-server ties and the sequence orders IDs on one worker.

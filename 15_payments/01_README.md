@@ -76,6 +76,10 @@ Scope an attempt to the authenticated customer and order. Bind the key to the in
 
 Check for a stored attempt result first. If absent, atomically claim the attempt before any provider call. A concurrent repeat can receive processing while the claimant submits the charge with the stable provider key recorded for that attempt. On confirmed capture, write the journal and terminal result in one database transaction, then reply. If the reply disappears, the next request returns the committed result. Storing the result also protects retries that arrive after the provider forgets its key. [Stripe idempotency](https://docs.stripe.com/api/idempotent_requests) · [Airbnb’s duplicate-payment design](https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb)
 
+![Attempt A17 records the provider’s single charge and saves the payment result with the ledger.](assets/saved-result.jpg)
+
+If the receipt gets lost, a retry with key `A17` can return the saved result for order 1042.
+
 ### Provider timeout and crash recovery
 
 Represent the timeout as **unknown** and show **Processing**. Recover via provider lookup, verified callbacks, or a retry with the same provider operation identity while its guarantee still applies. A worker crash after submission can leave an in-progress attempt, so sweep stale claims into recovery. Never issue a fresh charge while the first could still succeed. Stripe can cache errors as well as successes, and keys can be pruned after at least 24 hours. After expiry or an ambiguous cached response, use provider status and reconciliation to establish the outcome. Keep fulfillment on hold until success is confirmed. [Stripe idempotency](https://docs.stripe.com/api/idempotent_requests)

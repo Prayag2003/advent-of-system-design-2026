@@ -120,6 +120,8 @@ Write the order and its `OrderPlaced` outbox row in one database transaction. A 
 
 The client creates one random idempotency key for a logical transfer and reuses it for each attempt. The server claims the key and records the transfer outcome once. If the response is lost, a retry returns that outcome rather than moving the money again. A timeout by itself cannot establish whether the original request committed.
 
+![The first transfer commits but the reply is lost. A retry with the same key returns the saved result.](assets/transfer-retry.png)
+
 ### Concurrent single-use coupon
 
 Two checkouts can both read `used = false` before either writes. A conditional update serializes the decision at the database: only the request that changes the row applies the coupon. If the order fails after the update, transaction boundaries determine whether the coupon is restored or remains consumed; choose this behavior explicitly.
@@ -127,6 +129,8 @@ Two checkouts can both read `used = false` before either writes. A conditional u
 ### Retry amplification
 
 If every service retries its downstream call independently, each attempt from one layer invokes the complete retry behavior below it. With four retrying hops and three attempts at each hop, the database can receive `3⁴ = 81` attempts for one original request. Put retry ownership in one layer where possible, use exponential backoff with jitter, and bound attempts and total deadline. Retries should be safe for the operation being retried.
+
+![Four layers making three attempts each can turn one request into 81 database calls.](assets/nested-retries.png)
 
 ### Async work and durable events
 
@@ -159,4 +163,3 @@ A distributed lease helps ensure only one worker owns a scheduled job at a time,
 - [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
 - [Design review checklist](https://www.devmaxx.dev/articles/design-review-checklist)
 - [DynamoDB partition key design](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)
-

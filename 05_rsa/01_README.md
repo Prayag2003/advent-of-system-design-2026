@@ -104,6 +104,8 @@ sequenceDiagram
 
 The network can see the public key and ciphertext, but it cannot use only the public key to decrypt the ciphertext.
 
+![Alice sends ciphertext 13 to Bob. An observer sees the ciphertext in transit.](assets/ciphertext.jpg)
+
 ### Man-in-the-middle attack
 
 RSA encryption protects the confidentiality of a message. It does not prove that the public key belongs to Bob unless Alice verifies it through a certificate or another trusted channel.

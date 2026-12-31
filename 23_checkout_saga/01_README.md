@@ -121,6 +121,8 @@ A **command** asks a particular service to do something, such as `ChargeCard`. A
 
 The saved workflow gives support one place to inspect progress and makes recovery rules explicit. Checkout owns the decisions, so its state store and workers need to be available. Replicas can take over work by claiming an order or advancing it only from the expected version. Duplicate replies should leave the state and next command unchanged. [AWS on saga orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
 
+![Checkout asks Shipping to book a courier and receives CourierRejected for order ord_2048.](assets/courier-rejection.jpg)
+
 #### Choreography · Services react to events
 
 Each service commits its own change and records the corresponding event in its local outbox. Subscribers use the order ID to relate events to the right purchase. The broker delivers those events, while each subscriber decides which action its event triggers.
@@ -147,6 +149,10 @@ For this lesson’s checkout, orchestration makes refund deadlines, booking chec
 4. The receipt worker sends the email. It uses the confirmation event as a deduplication key and uses provider-side deduplication if available. An ambiguous email delivery may still require reconciliation.
 
 ### When the courier says there are no slots
+
+![After the courier rejects the booking, Payments refunds $399 and Inventory releases the console.](assets/compensation.jpg)
+
+The courier never booked a slot. Checkout refunds the charge first, then returns the console to stock.
 
 ```mermaid
 sequenceDiagram

@@ -77,6 +77,8 @@ flowchart LR
 
 The pending row tracks the attempt. The object store holds the text. A successful response comes after both the durable upload and activation.
 
+![A pending paste becomes shareable only after the body is stored and the row is activated.](assets/paste-activation.png)
+
 ## 5. Cache headers and revocation
 
 The quiz's `public, max-age=31536000, immutable` fits content that can remain fresh in browser and shared caches for a full year from response generation or validation. An immutable body still has a lifetime. A response served on its final day would outlive the paste if it received a fixed year-long TTL.

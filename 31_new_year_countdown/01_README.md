@@ -109,7 +109,11 @@ For the 2026–2027 transition, convert local January 1 midnight to UTC by subtr
 
 These six cities span **18 hours**. Cities with equal offsets can peak together. Group demand by UTC deadline and add overlapping windows. Recompute future jobs after relevant rule or preference changes.
 
+![The six cities reach midnight from Auckland at 11:00 UTC on December 31 to New York at 05:00 UTC on January 1.](assets/midnight-utc.jpg)
+
 ### Prepare for the first minute
+
+![The traffic spike takes less than a minute, but servers take four minutes to start. Capacity is scheduled an hour early.](assets/scheduled-scaling.jpg)
 
 - **One hour before each large wave**, raise the scheduled capacity floor. Warm the page cache and verify that servers pass readiness checks.
 - **At midnight**, watch time endpoint latency, cache misses, origin load, error rates and push queue age. Keep reactive scaling for surprises.

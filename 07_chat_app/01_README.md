@@ -95,6 +95,14 @@ Apple documents that APNs persistent storage keeps only one notification per app
 
 The message service commits “Running late” as **#41** and “Start without me” as **#42**. If #42 reaches Ben first, his app holds it and fetches after #40. Once it has #41, it can show #41 followed by #42. The sequence tells the app both the ordering and where to look for a gap.
 
+![Ben’s app holds message 42 because 41 is missing after cursor 40.](assets/missing-message.jpg)
+
+**Before sync.** Ben has received #42, but the last uninterrupted sequence ends at #40.
+
+![After fetching message 41, Ben’s app displays both messages and advances to 42.](assets/ordered-messages.jpg)
+
+**After sync.** Both messages are visible and the cursor advances to #42.
+
 Allocate the next sequence as part of the durable write for that conversation. Independent conversations can write in parallel. A global sequence would make them share one ordering point, and phone timestamps can drift. If sends can reach the server out of tap order, preserve Ana’s local order with ordered submissions or an explicit sender ordering rule. The conversation sequence itself reflects commit order.
 
 ## 7. Acks, ticks, and retries

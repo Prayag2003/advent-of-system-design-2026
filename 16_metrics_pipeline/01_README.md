@@ -106,4 +106,8 @@ For a last-day chart, query raw points with a time and series filter. For a year
 
 A latency rollup stores the sum, observation count, minimum, and maximum. Combine sums and counts, take the min and max, and compute average as total sum divided by total count. Request-weighted latency requires per-request sums and counts, not merely a sample of each minute's average.
 
+![The combined latency is 15,000 milliseconds across 1,010 requests, giving a 14.85 millisecond mean.](assets/latency-rollup.jpg)
+
+The 1,000 fast requests carry more weight than the 10 slow requests. Divide the combined latency by the combined count.
+
 Compatible histogram bucket counts can be combined across intervals to estimate percentiles. Bucket granularity limits percentile precision, and p99 values cannot be averaged to produce an exact global p99. Counters require reset-aware rate or increase calculations, while gauges require an explicitly chosen aggregation. For late or corrected samples, recompute or update affected buckets idempotently, with a defined lateness window and repair process. [Prometheus histograms](https://prometheus.io/docs/practices/histograms/)

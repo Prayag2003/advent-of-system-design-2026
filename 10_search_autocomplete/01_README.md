@@ -100,6 +100,10 @@ flowchart LR
 - **Snapshot store.** The builder writes a snapshot file; servers load it. Building and serving are decoupled, and rollback is pointing at the previous file.
 - **Trending overlay.** A stream processor counts searches over a sliding window (for example, the last hour) and flags queries far above their normal level. The result is a small set indexed by prefix. At read time the shard merges matching trending queries with the trie's top 5 and re-ranks.
 
+![The router can send a popular English prefix to either the shard or its replica.](assets/hot-prefix.jpg)
+
+The router can choose either copy of the same prefix range. Both contain the same suggestions.
+
 ### API sketch
 
 ```http
@@ -143,6 +147,8 @@ TrendingOverlay: (lang, prefix) -> [(query, recent_count)]   // thousands of ent
 **Trending query.** A storm gets a name at noon. Within minutes the stream processor flags it, and the overlay propagates to every shard. Prefixes that match the storm's name now include it in their top 5, and the edge TTL for those prefixes is short, so the stale answer expires quickly.
 
 **Weekly rebuild.** Logs, then counts, then a new trie with top 5 at every node, then a snapshot file, then servers load it next to the old trie and swap a pointer. The edge cache is expired or invalidated after the swap.
+
+![Seven days of query logs feed a trie builder that writes a snapshot for serving.](assets/trie-snapshot.jpg)
 
 ## Failure cases and trade-offs
 

@@ -176,6 +176,8 @@ flowchart LR
 
 **Two inserts at the same anchor.** Start again from `Meet`. Alice inserts `!` as `A:1` and Bob inserts `?` as `B:1`, both after `S:4`. Each laptop sees its own edit first. Under the example rule `A:1` before `B:1`, both display `Meet!?` after merging. Actual libraries define their own deterministic ordering rules. [Automerge conflicts](https://automerge.org/docs/reference/documents/conflicts/) · [Animated convergence walkthrough](dist/collaborative-docs/index.html#crdt-convergence)
 
+![Alice and Bob both display Meet!? after placing A:1 before B:1, even after replaying A:1.](assets/concurrent-inserts.jpg)
+
 **Dependencies and retries.** An insertion needs its anchor before it can be placed in the sequence. Yjs uses state vectors to summarize the updates a replica has and let peers send the missing changes. Yjs binary updates can arrive out of order or be applied multiple times. After all required updates arrive, the copies agree. IDs and causal metadata have a storage cost even when the visible text is small. [Yjs document updates](https://docs.yjs.dev/api/document-updates)
 
 | Choice | Good fit | Main cost |

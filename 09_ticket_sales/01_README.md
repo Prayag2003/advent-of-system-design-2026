@@ -104,6 +104,8 @@ RETURNING hold_id, held_until;
 
 One committed row grants the hold. Zero rows means the seat was unavailable. At PostgreSQL’s Read Committed isolation level, a concurrent updater waits for the first writer and reevaluates its predicate against the updated row after that writer commits. Keep the transaction short and persist the idempotency result with the hold. Start payment after the transaction commits. [PostgreSQL transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)
 
+![Maya’s update changes one row and holds A12. Ravi’s update changes zero rows.](assets/seat-race.jpg)
+
 ### Redis as a first check for competing holds
 
 Use a single Redis command to acquire a temporary claim before running the database update. The key identifies one seat at one event. The value is a unique hold token.

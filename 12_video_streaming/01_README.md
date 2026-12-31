@@ -133,6 +133,8 @@ seg-001.m4s
 
 At `/film/v3/480p/index.m3u8`, the first segment resolves to `/film/v3/480p/seg-000.m4s`. Separate audio would add its own playlist and media requests. A live event would keep publishing new segments and updating media playlists as viewers follow the live edge. Low-Latency HLS can expose partial segments before a full segment is ready. Friday’s prerecorded premiere can serve completed playlists from cache once access opens. [Apple’s Low-Latency HLS guide](https://developer.apple.com/documentation/HTTP-Live-Streaming/enabling-low-latency-http-live-streaming-hls)
 
+![The player requests a master playlist, a 480p playlist, initialization data and the first two segments.](assets/hls-requests.jpg)
+
 ### ABR decision by decision
 
 The Devmaxx example uses a five-rung H.264 ladder totaling **12 Mbps**. Each rung has a nominal bitrate. Actual segment sizes vary with the encode. [Devmaxx’s bitrate ladder](https://www.devmaxx.dev/articles/video-streaming-and-abr)
@@ -156,6 +158,10 @@ Use an illustrative policy that budgets 80% of measured throughput and checks th
 | 1080p at 6 Mbps | 3 MB | 12 s | Buffer empties after 6 s |
 | 480p at 1.5 Mbps | 0.75 MB | 3 s | Buffer grows from 6 s to 7 s on arrival |
 | 360p at 1 Mbps | 0.5 MB | 2 s | Buffer grows to 8 s on arrival |
+
+![At 2 Mbps, a 480p segment takes 3 seconds and a 1080p segment takes 12 seconds against a 6-second buffer.](assets/bandwidth-drop.jpg)
+
+The 480p download finishes with three seconds to spare. The 1080p download would take twice as long as the buffer lasts.
 
 If the connection drops during a 1080p request, the player can use partial download progress to estimate the remaining time and abandon the request when replacing it at lower quality is likely to finish sooner. If the stall has already started, it can restart from a lower rung and rebuild its buffer. A complete outage can only be bridged by already buffered media. After the tunnel, climb once throughput stays higher and the buffer recovers. [dash.js ABR rules](https://dashif.org/dash.js/pages/usage/abr/)
 

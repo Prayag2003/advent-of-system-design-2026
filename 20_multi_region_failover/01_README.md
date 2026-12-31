@@ -78,6 +78,8 @@ DNS returns the selected endpoint. Application traffic travels directly to that 
 
 Change data capture (CDC) sends committed row changes to other services. In the checkout example, Debezium reads the PostgreSQL write-ahead log, publishes the insert for order 105 to Kafka, and fulfillment upserts that order. After promotion, verify replication slot continuity and connector offsets before resuming. Native database replication maintains the standby used for recovery. [Debezium PostgreSQL connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html).
 
+![Debezium reads a PostgreSQL change and publishes it to Kafka for fulfillment. A separate replication path feeds the standby.](assets/change-data-capture.jpg)
+
 ## 4. API and data model
 
 | Interface or record | Example and purpose |

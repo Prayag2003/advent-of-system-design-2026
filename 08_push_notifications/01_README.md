@@ -159,6 +159,8 @@ Store references or minimal safe data in the event where possible. Password-rese
 6. The worker sends to APNs or FCM. On acceptance it records the provider response and acknowledges the queue message.
 7. The provider attempts device delivery. This later hop is outside the server's control; provider acceptance is not proof the user saw a notification.
 
+![The app saves a notification in the outbox. A queue worker sends it to the phone through APNs or FCM.](assets/delivery-path.jpg)
+
 ### Campaign path
 
 1. The planner records the campaign and expands its audience in bounded batches.
@@ -180,6 +182,10 @@ APNs can merge requests with the same `apns-collapse-id`. FCM can replace an eli
 ReceiveMessage makes a job temporarily invisible while it remains in SQS. If the worker finishes, it persists the delivery outcome and calls `DeleteMessage` with the receipt handle from the current receive. This delete is the queue acknowledgment (ACK). The response from APNs or FCM is a separate event. [Amazon SQS visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html) · [DeleteMessage API](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
 
 If the worker crashes before the delete, the message becomes eligible for redelivery when the timer expires. A redelivery carries a new receipt handle and the same application delivery ID. Choose a visibility window that covers normal processing and outcome recording. For a job still making progress, extend the window with `ChangeMessageVisibility`. A short window can overlap attempts, and a long window delays recovery. SQS Standard can still deliver duplicates, so the worker always checks the outcome record.
+
+![Job 42 is hidden for 30 seconds and can return on the next poll at 34 seconds.](assets/visibility-timeout.jpg)
+
+The worker receives job #42 at 0 seconds. With no acknowledgment, the job can appear again on the 34-second poll.
 
 ### Provider response handling
 

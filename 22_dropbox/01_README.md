@@ -104,6 +104,8 @@ Suppose a tiny file contains `ABCDEFGHIJKL`, and you insert `X` at the start.
 
 The last row shows the case where the cut rule matches after `C`, `F`, and `I`. The three matching chunks keep their IDs, so the client only uploads `XABC` if the server already has the original file.
 
+![Inserting X shifts all fixed boundaries. Content-defined chunking reuses DEF, GHI and JKL.](assets/chunk-boundaries.jpg)
+
 Fixed-size boundaries are simple and suit in-place changes. Inserting bytes near the beginning changes the offsets of the remaining content. A rolling fingerprint over a sliding window lets **content-defined chunking** cut where the bytes meet a boundary rule. After the window passes the insertion, later boundaries can line up with the original content. Use minimum and maximum chunk sizes and a consistent chunker version across devices. [Restic on content-defined chunking](https://restic.readthedocs.io/en/latest/100_references.html)
 
 The rolling fingerprint chooses boundaries. A standard SHA-256 digest identifies each finished chunk, and the server recomputes it on upload before registering the chunk. The manifest keeps hashes in file order and can reference a chunk more than once. Scope the missing-chunk lookup to an authorized deduplication namespace. Account-wide or shared-folder deduplication can reuse bytes within that namespace. The installer question illustrates the storage ideal across 1,000 users, while this design keeps deduplication within permission boundaries.
@@ -120,5 +122,7 @@ Each chunk is a separately retryable object. A transfer protocol with resumable 
 ### Preserve offline edits
 
 The phone and laptop both edit `v7`. The laptop commits `v8` first. When the phone tries to commit with base `v7`, the server sees the mismatch and durably preserves the phone’s candidate as a conflict copy, such as `film (Phone conflict).mp4`. Return its identity to the phone and publish both changes through the feed. For suitable text formats a three-way merge can use the common base. For arbitrary binary files, keep both. If a delete races an offline edit, retain the edit as a separate recoverable copy and honor the tombstone on the original path.
+
+![Both devices start from v7. The laptop saves v8 and the phone’s edit survives as a separate copy.](assets/conflict-copy.jpg)
 
 On the receiving device, check that the local file has not changed again before installing a remote version. A missed push or expired cursor triggers a feed catch-up or fresh snapshot while preserving pending local edits. Use per-namespace sequencing to keep changes ordered and shard namespaces independently as the system grows.

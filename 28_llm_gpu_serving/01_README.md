@@ -149,6 +149,14 @@ The GPU can process different requests together. Within one ordinary answer, eac
 
 During prefill, each attention layer saves the **keys and values** it computed for the prompt. On the next step, the model computes a new query and compares it with saved keys. It uses the corresponding values to build the result and stores the new position's keys and values for later steps.
 
+![Prefill saves a key and a value for each prompt token in each attention layer.](assets/prefill-cache.jpg)
+
+**Prefill** builds the cache from the prompt.
+
+![Decode reads the saved prompt entries in green and appends new entries in yellow.](assets/decode-cache.jpg)
+
+**Decode** reuses the green entries and adds the yellow ones as the answer grows.
+
 This avoids rebuilding earlier keys and values on every step. The GPU still reads the relevant history, so long conversations cost memory and bandwidth. When Maya finishes, the engine releases her private blocks. Blocks shared with another request can stay in use. [KV cache explained](https://huggingface.co/docs/transformers/en/cache_explanation)
 
 ## 7. How vLLM shares one GPU
@@ -170,6 +178,8 @@ Maya and Ravi both need their next token. A **batch** lets the GPU use the same 
 | Next opportunity | Maya decodes | Lea starts prefill | Empty |
 
 With **continuous batching**, Lea can join while Maya is still streaming. A static batch may keep Ravi's slot empty until Maya finishes.
+
+![Ravi finishes while Maya continues generating and another request waits to enter the batch.](assets/continuous-batching.jpg)
 
 A long prompt can still interrupt several streams. **Chunked prefill** splits that prompt into smaller pieces so the scheduler can mix prompt work with decode steps. Smaller chunks can help keep token gaps short. Larger chunks can get a waiting prompt through prefill sooner. [vLLM optimization guide](https://docs.vllm.ai/en/latest/configuration/optimization/)
 

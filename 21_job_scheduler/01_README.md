@@ -69,6 +69,8 @@ credit_entries(job_id UNIQUE, account_id, month, amount)
 2. At or before +**75 s** in the ideal sweep model, the sweeper conditionally requeues the still-expired running row if attempts remain. The database serializes this against renewal and completion. Worker B claims it as generation `2`. Use the expiry index and bounded batches to keep recovery lag predictable.
 3. Worker A may still resume. A stale generation cannot renew or finish the job row. If an external call was already in flight, the destination still needs deduplication. A fencing token protects a resource only when that resource validates it and rejects stale writes. [Amazon SQS visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
 
+![Worker A stops renewing. The lease expires after 60 seconds and the next sweep is due by 75 seconds.](assets/lease-expiry.jpg)
+
 ### Apply the effect once
 
 For job `credit_920`, insert a unique record for account `acct_51`, month `2026-12`, and amount `+100`. In the **same transaction**, update the balance only if that insert succeeded. A concurrent insert waits for the first transaction and then either sees the committed key or proceeds if the first attempt rolled back. Starting at **500 credits**, duplicate attempts leave the balance at **600**.
@@ -80,6 +82,8 @@ For `wh_4821`, send the same delivery ID on every attempt and have the receiver 
 The database can run the scheduler on its own. If a fleet of idle workers is polling too often, add **Amazon SQS** to tell them when a job is due. A wake-up message carries a job ID. The worker still checks PostgreSQL for the due time and ownership before acting. A long-range reminder stays in PostgreSQL because SQS message delays top out at 15 minutes. [Amazon SQS delay queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html)
 
 If the dispatcher records that it notified workers and then crashes before sending to SQS, the database update survives and the notification is lost. A **transactional outbox** adds a second table for pending messages. Save the dispatch decision and the message in one database transaction, so both records commit together.
+
+![One transaction records the notification version for job wh_4821 and the pending wake-up message.](assets/job-outbox.jpg)
 
 ```mermaid
 flowchart LR

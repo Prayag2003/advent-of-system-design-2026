@@ -140,6 +140,8 @@ With modulo routing, `hash(key) % shard_count` changes for many keys when the sh
 
 Consistent hashing places shard tokens and key hashes on a ring. A key belongs to the first token clockwise from its hash, wrapping at the end. In the illustrative ring, tokens A, B, and C sit at 15, 55, and 85. Position 41 belongs to B. Adding D at 48 makes position 41 belong to D, while position 68 still belongs to C. D takes only the interval between A and D from B. Virtual nodes give each physical shard multiple tokens to reduce imbalance in expected ownership.
 
+![Adding token D at 48 moves position 41 from B to D. Position 68 stays with C.](assets/hash-ring.jpg)
+
 Consistent hashing reduces the amount of ownership that changes; it does not move the rows by itself. A separate copy/replay/cutover process is needed to move the data safely.
 
 ### Query without a shard key

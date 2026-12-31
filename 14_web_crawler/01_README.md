@@ -74,6 +74,8 @@ The robots cache uses the origin. The scheduler can group related origins under 
 
 Keep one logical queue per site and track which nonempty queues are due. Claim a site and advance its eligibility atomically before dispatch. Under the conservative policy, allow one request in flight and at least one second between starts. A worker sleep limits only that worker. Shared scheduling prevents two workers from hitting the same site at once. On restart, recover leases and respect the last reserved eligibility time. Use backoff for overload, and honor a longer server-requested wait. [Devmaxx on the URL frontier](https://www.devmaxx.dev/articles/web-crawlers)
 
+![Separate site queues let two workers fetch different sites while each site keeps its own next start time.](assets/site-queues.jpg)
+
 ### Check robots.txt
 
 On a cache miss, schedule the robots.txt request under the same site pacing policy. Apply the matching crawler group and most specific rule before requesting pages. RFC 9309 distinguishes an unavailable file from an unreachable origin. For example, an absent file can allow crawling under the protocol, whereas a server error or network failure requires assuming disallow. Treat overload signals conservatively and defer crawling. Normally refresh the cached rules within 24 hours. [RFC 9309](https://www.rfc-editor.org/info/rfc9309/)

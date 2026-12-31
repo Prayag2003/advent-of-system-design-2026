@@ -127,6 +127,14 @@ flowchart LR
 4. **Miss:** app reads the product database, returns the product, and fills the cache with an expiry. Concurrent misses for the same hot key share one rebuild.
 5. The app reads the authenticated shopper's cart from a user-scoped store/cache and composes the personalized response.
 
+![On a cache miss, the app server reads the database.](assets/cache-miss.jpg)
+
+**First read.** The cache is empty, so the app fetches the product and saves a copy.
+
+![The next read hits the cache and skips the database.](assets/cache-hit.jpg)
+
+**Repeat read.** The app finds the copy in the cache. The timings in the two diagrams are illustrative.
+
 ### Change a product price
 
 1. Catalog admin sends a price update.
@@ -134,6 +142,10 @@ flowchart LR
 3. Only after commit succeeds does the app acknowledge the change.
 4. App invalidates the old cache key or publishes a version change. If invalidation delivery is asynchronous, bounded TTL/version checks define the stale-data window.
 5. Next product read repopulates the current version. If the database write fails, return an error and do not update the cache as if durable state changed.
+
+![The database has the new $69 price while the cache still holds $89.](assets/invalidate-price.jpg)
+
+The price has dropped from $89 to $69. The app removes the stale $89 copy after the database commit.
 
 ### Cache miss during a sale
 

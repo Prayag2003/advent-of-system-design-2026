@@ -92,6 +92,14 @@ flowchart LR
 4. **Open the feed.** `GET /feed?limit=20&cursor=…` reads the viewer's cached IDs and fetches recent posts from the high-fan-out accounts they follow. Merge sorted streams, deduplicate, batch-fetch post bodies, apply visibility rules, and continue scanning to fill the page where possible.
 5. **Rebuild a miss.** Coalesce rebuilds per viewer and fetch a bounded recent slice from followed authors. Use the author index for deeper pages beyond the cached tail when the product supports more history. Backfill on follow or rebuild and filter unfollowed, deleted, or inaccessible posts on reads.
 
+![A worker copies one committed post ID into three followers’ feeds.](assets/fan-out-on-write.jpg)
+
+**On write**, one new post updates several feeds.
+
+![The app reads three authors’ posts and merges them for one viewer.](assets/fan-out-on-read.jpg)
+
+**On read**, the app gathers posts from several authors. The hybrid design uses this path for high-fan-out accounts.
+
 ## 8. Feed assembly and pagination
 
 Push ordinary posts to active followers. Pull recent posts by celebrity accounts when a viewer requests the feed. Merge both sorted streams before applying the page limit.

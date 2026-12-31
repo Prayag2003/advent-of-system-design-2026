@@ -57,6 +57,14 @@ A **gateway** owns the open sockets and a list of local viewers by room. A **cha
 
 For a room spread across 40 gateways, one publish reaches 40 subscribers, including gateway 7. The gateway subscribes when its first local viewer joins and leaves the channel when its last viewer leaves. [WebSocket protocol](https://www.rfc-editor.org/rfc/rfc6455) · [Publish and subscribe](https://redis.io/docs/latest/develop/pubsub/)
 
+![Gateway 7 publishes one chat message to match-27, a channel with 40 subscribed gateways.](assets/room-channel.jpg)
+
+**Publish once.** Gateway 7 sends “What a save!” to the room channel. Each subscribed gateway receives a copy.
+
+![Gateway 7 sends its copy to five local viewers over their open connections.](assets/local-fan-out.jpg)
+
+**Fan out locally.** This example shows five viewers connected to Gateway 7.
+
 ## 5. API and data model
 
 Example client message on the socket

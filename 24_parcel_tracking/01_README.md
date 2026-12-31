@@ -60,6 +60,8 @@ The **scan log** is the source record. Every distinct accepted scan is appended.
 
 In this design the database keeps the authoritative scan history. A change-data capture relay publishes committed events to Kafka, where workers can read at their own pace. Key the topic by `parcel_id` so the same parcel goes into one partition, and other parcels can move in parallel. In the video's example, offset **41** contains the **12:00** delivery and offset **42** contains the late **09:00** scan. Kafka delivers them in that write order. The tracking worker sorts the customer timeline by scan time and applies status transitions separately. [Apache Kafka introduction](https://kafka.apache.org/40/getting-started/introduction/)
 
+![The log appends the noon delivery first and the 9 AM out-for-delivery scan second.](assets/event-log.jpg)
+
 ## 5. API and data model
 
 `POST /scans` accepts a captured record. The device keeps the same ID and payload for retries.
@@ -80,6 +82,10 @@ The API assigns `received_at=2026-12-24T12:05:00Z` and commits the event under a
 | Notification intent | Unique `(subscription_id, transition_id, channel)`, stable provider request ID and send status |
 
 Use normalized timestamps, a deterministic tie-breaker, and flag implausible clocks. Device sequence numbers can help order scans from the same source. A server receipt time is a diagnostic timestamp when the source clock is suspect. The status rule rejects a routine regression from **Delivered** to **Out for delivery**. A trusted correction references the erroneous event and recomputes the affected result. A real return or exception follows its own business transition.
+
+![A late routine scan leaves the Delivered status in place.](assets/delivered-status.jpg)
+
+A routine scan can add history without changing the status. A trusted correction can reverse a mistaken delivery.
 
 ## 6. Request paths and recovery
 

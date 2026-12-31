@@ -121,17 +121,17 @@ Uber’s H3 article describes a hierarchical global grid for organizing marketpl
 
 **Square and hexagonal neighbors.** A rectangular grid has four edge neighbors and four diagonal neighbors. An ordinary hex cell has six edge neighbors. The comparison is adapted from Figure 6. [Uber Engineering’s H3 article](https://www.uber.com/us/en/blog/h3/)
 
-![Square grid showing a center cell and eight adjacent cells](media/references/square-neighbors.png)
+![Square grid showing a center cell and eight adjacent cells](assets/square-neighbors.png)
 
-![Hexagonal grid showing a center cell and six adjacent cells](media/references/hex-neighbors.png)
+![Hexagonal grid showing a center cell and six adjacent cells](assets/hex-neighbors.png)
 
 **Search rings at one resolution.** Figure 10 expands the search from the center cell to distances one and two on a San Francisco map. [Uber Engineering’s H3 article](https://www.uber.com/us/en/blog/h3/)
 
-![Three maps of San Francisco showing the origin cell, its first ring, and its second ring](media/references/h3-search-rings.png)
+![Three maps of San Francisco showing the origin cell, its first ring, and its second ring](assets/h3-search-rings.png)
 
 **Coarse to fine resolution.** Figure 8 shows the same map area with progressively smaller cells. [Uber Engineering’s H3 article](https://www.uber.com/us/en/blog/h3/)
 
-![Three street maps showing progressively finer hexagonal grids](media/references/h3-resolutions.png)
+![Three street maps showing progressively finer hexagonal grids](assets/h3-resolutions.png)
 
 ### Keep the live index fresh
 
@@ -141,6 +141,8 @@ Uber’s H3 article describes a hierarchical global grid for organizing marketpl
 - **For a hotspot**, partition by operating region and optionally fan a busy cell across buckets by driver ID. Measure fan-out, write skew, and candidate counts before changing precision. Keep optional trip history off the live lookup path.
 
 ### Reserve and offer in order
+
+![The matcher reserves the driver with the shorter ETA and then sends a 15-second offer.](assets/driver-offer.jpg)
 
 1. Read nearby, fresh candidates and rank a shortlist by driving ETA.
 2. Atomically reserve the best eligible driver and the rider request. In one conditional transaction, attach a unique offer ID and server deadline to both. If another matcher wins or the request already has an active offer, re-read and continue safely.
